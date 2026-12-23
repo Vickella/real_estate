@@ -228,9 +228,8 @@
   },
   {
    "fieldname": "payout_journal_entry",
-   "fieldtype": "Link",
-   "label": "Payout Journal Entry",
-   "options": "Journal Entry",
+   "fieldtype": "Data",
+   "label": "Payout Journal Entries",
    "read_only": 1
   },
   {

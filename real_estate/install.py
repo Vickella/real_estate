@@ -13,9 +13,12 @@ ROLES = [
 	"Real Estate Accountant",
 	"Rental Cashier",
 	"Sales Officer",
+	"Development Manager",
 	"Maintenance Officer",
+	"Internal Auditor",
 	"Tenant Portal User",
 	"Landlord Portal User",
+	"Buyer Portal User",
 ]
 
 DEFAULT_PROPERTY_TYPES = [
@@ -167,7 +170,7 @@ def ensure_roles() -> None:
 	for role_name in ROLES:
 		if not frappe.db.exists("Role", role_name):
 			role = frappe.get_doc({"doctype": "Role", "role_name": role_name, "desk_access": 1})
-			if role_name in ("Tenant Portal User", "Landlord Portal User"):
+			if role_name in ("Tenant Portal User", "Landlord Portal User", "Buyer Portal User"):
 				role.desk_access = 0
 			role.insert(ignore_permissions=True)
 

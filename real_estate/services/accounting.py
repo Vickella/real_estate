@@ -59,35 +59,59 @@ def create_journal_entry(
 	property_unit: str | None = None,
 	submit: bool = True,
 ) -> frappe.model.document.Document:
-	"""Create and optionally submit a balanced native Journal Entry."""
+	"""Create and optionally submit a balanced native Journal Entry (validated in company currency)."""
+	from erpnext.setup.utils import get_exchange_rate
+
 	if not accounts or len(accounts) < 2:
 		frappe.throw(_("Journal Entry requires at least two account rows."))
 
-	total_debit = sum(flt(r.get("debit_in_account_currency")) for r in accounts)
-	total_credit = sum(flt(r.get("credit_in_account_currency")) for r in accounts)
-	if abs(total_debit - total_credit) > 0.01:
-		frappe.throw(
-			_("Journal Entry is not balanced: Debit {0} != Credit {1}.").format(
-				total_debit, total_credit
-			)
-		)
+	post_dt = getdate(posting_date or nowdate())
+	company_currency = frappe.db.get_value("Company", company, "default_currency")
+	cost_center = get_property_cost_center(property_name, company)
 
 	je = frappe.new_doc("Journal Entry")
 	je.company = company
-	je.posting_date = getdate(posting_date or nowdate())
+	je.posting_date = post_dt
 	je.voucher_type = voucher_type
 	je.user_remark = user_remark
 
-	company_currency = frappe.db.get_value("Company", company, "default_currency")
-	cost_center = get_property_cost_center(property_name, company)
+	total_base_debit = 0.0
+	total_base_credit = 0.0
+
 	for row in accounts:
 		entry = dict(row)
 		if cost_center and not entry.get("cost_center"):
 			entry["cost_center"] = cost_center
-		acc_curr = frappe.db.get_value("Account", entry["account"], "account_currency")
-		if acc_curr and company_currency and acc_curr != company_currency:
+
+		acc_curr = frappe.db.get_value("Account", entry["account"], "account_currency") or company_currency
+		if acc_curr != company_currency:
 			je.multi_currency = 1
+			ex_rate = flt(entry.get("exchange_rate")) or flt(
+				get_exchange_rate(acc_curr, company_currency, post_dt)
+			) or 1.0
+		else:
+			ex_rate = 1.0
+
+		entry["account_currency"] = acc_curr
+		entry["exchange_rate"] = ex_rate
+
+		dr_acc = flt(entry.get("debit_in_account_currency"))
+		cr_acc = flt(entry.get("credit_in_account_currency"))
+		dr_base = flt(dr_acc * ex_rate, 2)
+		cr_base = flt(cr_acc * ex_rate, 2)
+		entry["debit"] = dr_base
+		entry["credit"] = cr_base
+		total_base_debit += dr_base
+		total_base_credit += cr_base
+
 		je.append("accounts", entry)
+
+	if abs(total_base_debit - total_base_credit) > 0.05:
+		frappe.throw(
+			_("Journal Entry is not balanced in company currency ({0}): Debit {1} != Credit {2}.").format(
+				company_currency, total_base_debit, total_base_credit
+			)
+		)
 
 	apply_property_dimensions(je, property_name=property_name, property_unit=property_unit)
 	je.insert()

@@ -18,7 +18,7 @@ frappe.pages["real-estate-calendar"].on_page_load = function (wrapper) {
 				</div>
 				<h5 class="m-0" id="re-cal-heading"></h5>
 				<div class="btn-group" role="group">
-					<button class="btn btn-sm btn-primary re-cal-view" data-view="month">${__("Month")}</button>
+					<button class="btn btn-sm btn-primary re-cal-view" data-view="month">${__("Month Grid")}</button>
 					<button class="btn btn-sm btn-default re-cal-view" data-view="week">${__("Week")}</button>
 					<button class="btn btn-sm btn-default re-cal-view" data-view="day">${__("Day")}</button>
 				</div>
@@ -34,7 +34,7 @@ frappe.pages["real-estate-calendar"].on_page_load = function (wrapper) {
 			fieldname: "event_type",
 			label: __("Event Type"),
 			fieldtype: "Select",
-			options: "\nLease Start\nLease Expiry\nRent Due\nInstalment Due\nInspection\nMaintenance\nInsurance Renewal",
+			options: "\nLease Start\nLease Expiry\nRent Due\nInstalment Due\nReservation Expiry\nManagement Agreement Expiry\nInspection\nMaintenance\nInsurance Renewal",
 			change: load_events,
 		}),
 	};
@@ -62,12 +62,61 @@ frappe.pages["real-estate-calendar"].on_page_load = function (wrapper) {
 			method: "real_estate.api.calendar.get_calendar_events",
 			args: { start: range.start, end: range.end, filters: f },
 			callback(r) {
-				render_events(r.message || []);
+				if (current_view === "month") {
+					render_month_grid(r.message || []);
+				} else {
+					render_agenda(r.message || []);
+				}
 			},
 		});
 	}
 
-	function render_events(events) {
+	function render_month_grid(events) {
+		const body = page.main.find("#re-cal-body");
+		const grouped = {};
+		events.forEach((ev) => {
+			grouped[ev.start] = grouped[ev.start] || [];
+			grouped[ev.start].push(ev);
+		});
+
+		const m = moment(anchor_date);
+		const startOfGrid = m.clone().startOf("month").startOf("week");
+		const endOfGrid = m.clone().endOf("month").endOf("week");
+		const weekdays = moment.weekdaysShort();
+
+		let html = `<div class="table-responsive"><table class="table table-bordered table-sm mb-0" style="table-layout:fixed;"><thead><tr>`;
+		weekdays.forEach((d) => {
+			html += `<th class="text-center bg-light">${d}</th>`;
+		});
+		html += `</tr></thead><tbody>`;
+
+		const cursor = startOfGrid.clone();
+		while (cursor.isSameOrBefore(endOfGrid, "day")) {
+			html += `<tr>`;
+			for (let i = 0; i < 7; i++) {
+				const dt = cursor.format("YYYY-MM-DD");
+				const inMonth = cursor.month() === m.month();
+				const dayEvents = grouped[dt] || [];
+				html += `<td style="height: 105px; vertical-align: top; opacity: ${inMonth ? 1 : 0.45};">
+					<div class="small font-weight-bold mb-1">${cursor.date()}</div>
+					${dayEvents.slice(0, 3).map((ev) => `
+						<a href="/app/${frappe.router.slug(ev.doctype)}/${encodeURIComponent(ev.docname)}"
+						   class="d-block text-truncate badge text-white mb-1 text-left"
+						   title="${frappe.utils.escape_html(ev.title)}"
+						   style="background-color: ${ev.color}; font-size: 11px;">
+						   ${frappe.utils.escape_html(ev.title)}
+						</a>`).join("")}
+					${dayEvents.length > 3 ? `<div class="small text-muted">+${dayEvents.length - 3} more</div>` : ""}
+				</td>`;
+				cursor.add(1, "day");
+			}
+			html += `</tr>`;
+		}
+		html += `</tbody></table></div>`;
+		body.html(html);
+	}
+
+	function render_agenda(events) {
 		const body = page.main.find("#re-cal-body");
 		if (!events.length) {
 			body.html(`<div class="text-muted text-center py-4">${__("No real estate events scheduled in this period.")}</div>`);

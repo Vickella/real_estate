@@ -63,3 +63,47 @@ class Property(Document):
 	def update_unit_count(self) -> None:
 		count = frappe.db.count("Property Unit", {"property": self.name})
 		self.db_set("number_of_units", count, update_modified=False)
+
+	@frappe.whitelist()
+	def create_bulk_units(
+		self,
+		prefix: str,
+		start_number: int,
+		end_number: int,
+		unit_type: str = "Residential Stand",
+		available_for: str = "Sale",
+		standard_rental_amount: float = 0.0,
+		selling_price: float = 0.0,
+		land_area: float = 0.0,
+	) -> list[str]:
+		"""Create multiple Property Units / Stands in bulk with duplicate check."""
+		start_n = int(start_number)
+		end_n = int(end_number)
+		if end_n < start_n or (end_n - start_n) > 500:
+			frappe.throw(_("Range must be valid and at most 500 units per batch."))
+
+		created: list[str] = []
+		for num in range(start_n, end_n + 1):
+			unit_name = f"{prefix}{num}"
+			if frappe.db.exists("Property Unit", {"property": self.name, "unit_name": unit_name}):
+				frappe.throw(_("Duplicate Unit Name {0} already exists on Property {1}.").format(unit_name, self.name))
+
+			doc = frappe.get_doc(
+				{
+					"doctype": "Property Unit",
+					"property": self.name,
+					"company": self.company,
+					"unit_name": unit_name,
+					"unit_number": str(num),
+					"stand_number": str(num) if "Stand" in unit_type else None,
+					"unit_type": unit_type,
+					"available_for": available_for,
+					"standard_rental_amount": standard_rental_amount,
+					"selling_price": selling_price,
+					"land_area": land_area,
+				}
+			)
+			doc.insert()
+			created.append(doc.name)
+		self.update_unit_count()
+		return created

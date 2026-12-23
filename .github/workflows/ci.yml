@@ -1,0 +1,32 @@
+name: VerityProperty CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Compile Python sources
+        run: python -m compileall -q real_estate
+      - name: Validate JSON schemas
+        run: |
+          python -c "
+          import json, pathlib
+          for p in pathlib.Path('.').rglob('*.json'):
+              json.loads(p.read_text(encoding='utf-8'))
+          print('All JSON files valid.')
+          "
+      - name: Validate JS syntax
+        run: |
+          find real_estate -name '*.js' -print0 | xargs -0 -n1 node --check

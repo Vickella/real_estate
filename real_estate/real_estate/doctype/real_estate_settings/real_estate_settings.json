@@ -7,12 +7,14 @@
   "features_tab",
   "core_features_section",
   "enable_lease_management",
+  "enable_rental_collections",
   "enable_security_deposits",
   "enable_property_maintenance",
   "cb_feat_1",
   "enable_property_inspections",
   "enable_utility_billing",
   "enable_landlord_management",
+  "enable_agency_sales",
   "cb_feat_2",
   "enable_property_sales",
   "enable_stand_sales",
@@ -24,6 +26,7 @@
   "cb_feat_3",
   "enable_tenant_portal",
   "enable_landlord_portal",
+  "enable_buyer_portal",
   "enable_payment_integration",
   "cb_feat_4",
   "use_property_unit_dimension",
@@ -71,6 +74,12 @@
   },
   {
    "default": "1",
+   "fieldname": "enable_rental_collections",
+   "fieldtype": "Check",
+   "label": "Enable Rental Collections"
+  },
+  {
+   "default": "1",
    "fieldname": "enable_security_deposits",
    "fieldtype": "Check",
    "label": "Enable Security Deposits"
@@ -102,6 +111,12 @@
    "fieldname": "enable_landlord_management",
    "fieldtype": "Check",
    "label": "Enable Landlord Management"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_agency_sales",
+   "fieldtype": "Check",
+   "label": "Enable Agency Sales"
   },
   {
    "fieldname": "cb_feat_2",
@@ -163,6 +178,12 @@
    "fieldname": "enable_landlord_portal",
    "fieldtype": "Check",
    "label": "Enable Landlord Portal"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_buyer_portal",
+   "fieldtype": "Check",
+   "label": "Enable Buyer Portal"
   },
   {
    "default": "0",

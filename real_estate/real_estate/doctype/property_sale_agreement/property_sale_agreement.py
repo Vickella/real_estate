@@ -15,10 +15,19 @@ from real_estate.services.settings import is_feature_enabled
 
 class PropertySaleAgreement(Document):
 	def validate(self) -> None:
-		if not (is_feature_enabled("property_sales") or is_feature_enabled("stand_sales")):
-			frappe.throw(_("Property Sales and Stand Sales are currently disabled in Real Estate Settings."))
+		if not (
+			is_feature_enabled("property_sales", company=self.company)
+			or is_feature_enabled("stand_sales", company=self.company)
+		):
+			frappe.throw(
+				_("Property Sales and Stand Sales are currently disabled for Company {0}.").format(self.company)
+			)
 		self.validate_unit_eligibility()
 		self.validate_concurrent_sales()
+		if self.property_unit:
+			self.derived_inventory_cost = flt(
+				frappe.db.get_value("Property Unit", self.property_unit, "allocated_cost")
+			)
 
 	def validate_unit_eligibility(self) -> None:
 		unit_data = frappe.db.get_value(
@@ -68,6 +77,11 @@ class PropertySaleAgreement(Document):
 		frappe.db.set_value("Property Unit", self.property_unit, "unit_status", "Sale in Progress")
 
 	def on_cancel(self) -> None:
+		if self.revenue_recognised and self.revenue_journal_entry:
+			je_status = frappe.db.get_value("Journal Entry", self.revenue_journal_entry, "docstatus")
+			if je_status == 1:
+				frappe.get_doc("Journal Entry", self.revenue_journal_entry).cancel()
+		self.db_set("revenue_recognised", 0)
 		self.db_set("agreement_status", "Cancelled")
 		frappe.db.set_value("Property Unit", self.property_unit, "unit_status", "Available")
 

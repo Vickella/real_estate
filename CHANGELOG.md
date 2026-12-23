@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0] - 2026-12-23
+
+### Added & Enhanced
+- Per-company business model & feature flags in `Real Estate Company Settings` enforced server-side across controllers, services, and schedulers.
+- Multi-currency Journal Entry validation in company currency via ERPNext exchange rates (`services/accounting.py`).
+- `Development Cost Allocation` DocType & `Development WIP Reconciliation` report; WIP queries restricted to `property_development_wip_account` with `Property Unit.allocated_cost` tracking.
+- Transfer-of-control approval gate and automatic inventory cost derivation in `services/property_sales.py`; disabled unsupported over-time revenue recognition option.
+- Receipt-allocation-based `Landlord Settlement` (`Payment Entry Reference` by posting date), `FOR UPDATE` payout locking, and multi-payout reference tracking.
+- `Security Deposit` `FOR UPDATE` concurrency locks and `Journal Entry.on_cancel` reversal hook.
+- `permission_query_conditions` extended to 14 Real Estate DocTypes; company-level boundary checks in Script Reports; scoped Tenant Portal invoices; added `Buyer Portal` (`/buyer_portal`) and `Buyer Portal User`, `Development Manager`, `Internal Auditor` roles.
+- Uncapped full-population KPI queries + paginated register in `rental-collections`; `Draft Generated` vs `Invoiced` billing statuses; charge frequency scaling; daily lease auto-activation/expiry job.
+- Bulk Unit/Stand creation (`Property.create_bulk_units`), 7-column Monthly Calendar Grid, expanded automated reminders, 5 new Script Reports (19 total), 4 new A4 Print Formats (10 total), and GitHub Actions CI workflow.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

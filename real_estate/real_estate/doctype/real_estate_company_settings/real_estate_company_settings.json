@@ -26,6 +26,29 @@
   "cb_def_2",
   "default_sales_tax_template",
   "default_purchase_tax_template",
+  "features_tab",
+  "company_features_section",
+  "use_site_feature_defaults",
+  "enable_lease_management",
+  "enable_rental_collections",
+  "enable_security_deposits",
+  "enable_property_maintenance",
+  "enable_property_inspections",
+  "cb_cf_1",
+  "enable_utility_billing",
+  "enable_landlord_management",
+  "enable_agency_sales",
+  "enable_property_sales",
+  "enable_stand_sales",
+  "enable_property_development",
+  "cb_cf_2",
+  "enable_property_valuation",
+  "enable_automated_billing",
+  "enable_automated_reminders",
+  "enable_tenant_portal",
+  "enable_landlord_portal",
+  "enable_buyer_portal",
+  "enable_payment_integration",
   "income_accounts_tab",
   "income_accounts_section",
   "rental_income_account",
@@ -112,7 +135,7 @@
    "fieldname": "revenue_recognition_policy",
    "fieldtype": "Select",
    "label": "Property Sales Revenue Policy",
-   "options": "On Transfer of Control\nOn Full Settlement\nOver Time (Percentage of Completion)"
+   "options": "On Transfer of Control\nOn Full Settlement"
   },
   {
    "default": "0",
@@ -181,6 +204,157 @@
    "fieldtype": "Link",
    "label": "Default Purchase Taxes and Charges Template",
    "options": "Purchase Taxes and Charges Template"
+  },
+  {
+   "fieldname": "features_tab",
+   "fieldtype": "Tab Break",
+   "label": "Business Models & Features"
+  },
+  {
+   "fieldname": "company_features_section",
+   "fieldtype": "Section Break",
+   "label": "Company Feature Overrides"
+  },
+  {
+   "default": "1",
+   "description": "When checked, inherits feature flags from global Real Estate Settings.",
+   "fieldname": "use_site_feature_defaults",
+   "fieldtype": "Check",
+   "label": "Use Site-Wide Feature Defaults"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_lease_management",
+   "fieldtype": "Check",
+   "label": "Enable Lease Management"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_rental_collections",
+   "fieldtype": "Check",
+   "label": "Enable Rental Collections"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_security_deposits",
+   "fieldtype": "Check",
+   "label": "Enable Security Deposits"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_property_maintenance",
+   "fieldtype": "Check",
+   "label": "Enable Property Maintenance"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_property_inspections",
+   "fieldtype": "Check",
+   "label": "Enable Property Inspections"
+  },
+  {
+   "fieldname": "cb_cf_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_utility_billing",
+   "fieldtype": "Check",
+   "label": "Enable Utility Billing"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_landlord_management",
+   "fieldtype": "Check",
+   "label": "Enable Landlord Management"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_agency_sales",
+   "fieldtype": "Check",
+   "label": "Enable Agency Sales"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_property_sales",
+   "fieldtype": "Check",
+   "label": "Enable Property Sales"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_stand_sales",
+   "fieldtype": "Check",
+   "label": "Enable Stand Sales"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_property_development",
+   "fieldtype": "Check",
+   "label": "Enable Property Development"
+  },
+  {
+   "fieldname": "cb_cf_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_property_valuation",
+   "fieldtype": "Check",
+   "label": "Enable Property Valuation"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_automated_billing",
+   "fieldtype": "Check",
+   "label": "Enable Automated Billing"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_automated_reminders",
+   "fieldtype": "Check",
+   "label": "Enable Automated Reminders"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_tenant_portal",
+   "fieldtype": "Check",
+   "label": "Enable Tenant Portal"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_landlord_portal",
+   "fieldtype": "Check",
+   "label": "Enable Landlord Portal"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_buyer_portal",
+   "fieldtype": "Check",
+   "label": "Enable Buyer Portal"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.use_site_feature_defaults",
+   "fieldname": "enable_payment_integration",
+   "fieldtype": "Check",
+   "label": "Enable Payment Integration"
   },
   {
    "fieldname": "income_accounts_tab",

@@ -56,3 +56,24 @@ def lease_permission_query(user: str | None = None) -> str:
 		escaped = ", ".join(frappe.db.escape(c) for c in customers)
 		return f"`tabLease Agreement`.`tenant` in ({escaped})"
 	return get_company_permission_query("Lease Agreement", user)
+
+
+def _make_company_pqc(doctype: str):
+	def _pqc(user: str | None = None) -> str:
+		return get_company_permission_query(doctype, user)
+
+	return _pqc
+
+
+property_unit_permission_query = _make_company_pqc("Property Unit")
+security_deposit_permission_query = _make_company_pqc("Security Deposit")
+property_sale_permission_query = _make_company_pqc("Property Sale Agreement")
+pma_permission_query = _make_company_pqc("Property Management Agreement")
+landlord_settlement_permission_query = _make_company_pqc("Landlord Settlement")
+inspection_permission_query = _make_company_pqc("Property Inspection")
+maintenance_permission_query = _make_company_pqc("Property Maintenance")
+utility_meter_permission_query = _make_company_pqc("Utility Meter")
+meter_reading_permission_query = _make_company_pqc("Meter Reading")
+valuation_permission_query = _make_company_pqc("Property Valuation")
+dev_alloc_permission_query = _make_company_pqc("Development Cost Allocation")
+company_settings_permission_query = _make_company_pqc("Real Estate Company Settings")

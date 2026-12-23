@@ -98,7 +98,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Status",
-   "options": "Pending\nInvoiced\nCancelled\nFailed\nSkipped"
+   "options": "Pending\nDraft Generated\nInvoiced\nPaid\nPartially Paid\nCancelled\nFailed\nSkipped"
   },
   {
    "fieldname": "last_processing_attempt",
