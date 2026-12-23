@@ -107,10 +107,12 @@ def ensure_test_company_setup() -> tuple[str, dict]:
 	settings = frappe.get_single("Real Estate Settings")
 	for flag in (
 		"enable_lease_management",
+		"enable_rental_collections",
 		"enable_property_sales",
 		"enable_stand_sales",
 		"enable_property_development",
 		"enable_landlord_management",
+		"enable_agency_sales",
 		"enable_security_deposits",
 		"enable_utility_billing",
 		"enable_property_maintenance",
@@ -118,6 +120,7 @@ def ensure_test_company_setup() -> tuple[str, dict]:
 		"enable_property_valuation",
 		"enable_tenant_portal",
 		"enable_landlord_portal",
+		"enable_buyer_portal",
 	):
 		settings.set(flag, 1)
 	settings.save(ignore_permissions=True)

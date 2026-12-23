@@ -20,6 +20,7 @@ class TestValuationAndDevelopment(FrappeTestCase):
 				"property_type": "Commercial",
 				"ownership_type": "Company Owned",
 				"accounting_classification": "Investment Property",
+				"applicable_valuation_policy": "Fair Value Model (IAS 40)",
 				"purchase_cost": 100000,
 			}
 		).insert(ignore_permissions=True)

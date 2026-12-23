@@ -42,6 +42,11 @@
   "instalment_schedule",
   "accounting_tab",
   "revenue_section",
+  "transfer_of_control_approved",
+  "transfer_of_control_date",
+  "performance_obligation_evidence",
+  "cb_rev_1",
+  "derived_inventory_cost",
   "revenue_recognised",
   "revenue_journal_entry",
   "amended_from"
@@ -283,7 +288,37 @@
   {
    "fieldname": "revenue_section",
    "fieldtype": "Section Break",
-   "label": "Revenue Recognition"
+   "label": "Transfer of Control & Revenue Recognition"
+  },
+  {
+   "default": "0",
+   "fieldname": "transfer_of_control_approved",
+   "fieldtype": "Check",
+   "label": "Transfer of Control Approved"
+  },
+  {
+   "depends_on": "eval:doc.transfer_of_control_approved",
+   "fieldname": "transfer_of_control_date",
+   "fieldtype": "Date",
+   "label": "Transfer of Control Date"
+  },
+  {
+   "depends_on": "eval:doc.transfer_of_control_approved",
+   "fieldname": "performance_obligation_evidence",
+   "fieldtype": "Small Text",
+   "label": "Performance Obligation Evidence"
+  },
+  {
+   "fieldname": "cb_rev_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "derived_inventory_cost",
+   "fieldtype": "Currency",
+   "label": "Derived Inventory Cost",
+   "options": "Company:company:default_currency",
+   "read_only": 1
   },
   {
    "default": "0",

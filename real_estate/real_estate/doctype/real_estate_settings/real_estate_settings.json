@@ -7,12 +7,14 @@
   "features_tab",
   "core_features_section",
   "enable_lease_management",
+  "enable_rental_collections",
   "enable_security_deposits",
   "enable_property_maintenance",
   "cb_feat_1",
   "enable_property_inspections",
   "enable_utility_billing",
   "enable_landlord_management",
+  "enable_agency_sales",
   "cb_feat_2",
   "enable_property_sales",
   "enable_stand_sales",
@@ -24,6 +26,7 @@
   "cb_feat_3",
   "enable_tenant_portal",
   "enable_landlord_portal",
+  "enable_buyer_portal",
   "enable_payment_integration",
   "cb_feat_4",
   "use_property_unit_dimension",
@@ -50,7 +53,16 @@
   "notification_channels",
   "enable_staging_notifications",
   "cb_notif_1",
-  "default_notification_recipients"
+  "default_notification_recipients",
+  "module_visibility_tab",
+  "workspace_config_section",
+  "enable_workspace_configuration",
+  "hide_unrelated_modules",
+  "set_default_workspace",
+  "cb_vis_1",
+  "visible_modules",
+  "hidden_modules",
+  "original_workspace_state"
  ],
  "fields": [
   {
@@ -68,6 +80,12 @@
    "fieldname": "enable_lease_management",
    "fieldtype": "Check",
    "label": "Enable Lease Management"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_rental_collections",
+   "fieldtype": "Check",
+   "label": "Enable Rental Collections"
   },
   {
    "default": "1",
@@ -102,6 +120,12 @@
    "fieldname": "enable_landlord_management",
    "fieldtype": "Check",
    "label": "Enable Landlord Management"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_agency_sales",
+   "fieldtype": "Check",
+   "label": "Enable Agency Sales"
   },
   {
    "fieldname": "cb_feat_2",
@@ -163,6 +187,12 @@
    "fieldname": "enable_landlord_portal",
    "fieldtype": "Check",
    "label": "Enable Landlord Portal"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_buyer_portal",
+   "fieldtype": "Check",
+   "label": "Enable Buyer Portal"
   },
   {
    "default": "0",
@@ -317,6 +347,55 @@
    "fieldname": "default_notification_recipients",
    "fieldtype": "Small Text",
    "label": "Default Notification Recipients (Comma-separated Emails)"
+  },
+  {
+   "fieldname": "module_visibility_tab",
+   "fieldtype": "Tab Break",
+   "label": "Module Visibility"
+  },
+  {
+   "fieldname": "workspace_config_section",
+   "fieldtype": "Section Break",
+   "label": "Workspace & Module Visibility Profile"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_workspace_configuration",
+   "fieldtype": "Check",
+   "label": "Enable VerityProperty Workspace Configuration"
+  },
+  {
+   "default": "1",
+   "fieldname": "hide_unrelated_modules",
+   "fieldtype": "Check",
+   "label": "Hide Unrelated ERPNext Modules"
+  },
+  {
+   "default": "1",
+   "fieldname": "set_default_workspace",
+   "fieldtype": "Check",
+   "label": "Set VerityProperty as Default Workspace"
+  },
+  {
+   "fieldname": "cb_vis_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "visible_modules",
+   "fieldtype": "Small Text",
+   "label": "Configure Visible Modules"
+  },
+  {
+   "fieldname": "hidden_modules",
+   "fieldtype": "Small Text",
+   "label": "Configure Hidden Modules / Workspaces"
+  },
+  {
+   "fieldname": "original_workspace_state",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Original Workspace Snapshot",
+   "read_only": 1
   }
  ],
  "issingle": 1,

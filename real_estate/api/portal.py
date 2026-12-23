@@ -1,4 +1,4 @@
-"""Server-side isolated Tenant and Landlord Portal APIs."""
+"""Server-side isolated Tenant, Landlord, and Buyer Portal APIs."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def _get_portal_customer() -> str:
 		"Portal User", {"user": frappe.session.user, "parenttype": "Customer"}, "parent"
 	)
 	if not customer:
-		frappe.throw(_("No Tenant Customer profile is linked to your user account."), frappe.PermissionError)
+		frappe.throw(_("No Customer profile is linked to your user account."), frappe.PermissionError)
 	return customer
 
 
@@ -41,13 +41,26 @@ def get_tenant_portal_summary() -> dict:
 		fields=["name", "property", "property_unit", "lease_start_date", "lease_end_date", "rental_amount", "currency", "lease_status"],
 		order_by="lease_start_date desc",
 	)
-	invoices = frappe.get_all(
-		"Sales Invoice",
-		filters={"customer": customer, "docstatus": 1},
-		fields=["name", "posting_date", "due_date", "grand_total", "outstanding_amount", "currency", "status"],
-		order_by="posting_date desc",
-		limit=50,
+	# Restrict Sales Invoices strictly to those linked to this tenant's leases or real estate properties
+	lease_inv_names = frappe.db.sql_list(
+		"""
+		SELECT DISTINCT lbs.sales_invoice
+		FROM `tabLease Billing Schedule` lbs
+		INNER JOIN `tabLease Agreement` la ON la.name = lbs.parent
+		WHERE la.tenant = %s AND la.docstatus = 1 AND lbs.sales_invoice IS NOT NULL AND lbs.sales_invoice != ''
+		""",
+		(customer,),
 	)
+	invoices = []
+	if lease_inv_names:
+		invoices = frappe.get_all(
+			"Sales Invoice",
+			filters={"customer": customer, "docstatus": 1, "name": ["in", lease_inv_names]},
+			fields=["name", "posting_date", "due_date", "grand_total", "outstanding_amount", "currency", "status"],
+			order_by="posting_date desc",
+			limit=50,
+		)
+
 	deposits = frappe.get_all(
 		"Security Deposit",
 		filters={"tenant": customer},
@@ -72,7 +85,6 @@ def get_tenant_portal_summary() -> dict:
 @frappe.whitelist()
 def submit_tenant_maintenance_request(lease_name: str, category: str, description: str, priority: str = "Medium") -> str:
 	require_feature("tenant_portal", "Tenant Portal")
-	require_feature("property_maintenance", "Property Maintenance")
 	customer = _get_portal_customer()
 
 	lease = frappe.db.get_value(
@@ -84,6 +96,7 @@ def submit_tenant_maintenance_request(lease_name: str, category: str, descriptio
 	if not lease or lease.docstatus != 1 or lease.tenant != customer:
 		frappe.throw(_("You are not authorised to log maintenance for this lease."), frappe.PermissionError)
 
+	require_feature("property_maintenance", "Property Maintenance", company=lease.company)
 	doc = frappe.get_doc(
 		{
 			"doctype": "Property Maintenance",
@@ -137,4 +150,40 @@ def get_landlord_portal_summary() -> dict:
 		"units": units,
 		"settlements": settlements,
 		"maintenance": maintenance,
+	}
+
+
+@frappe.whitelist()
+def get_buyer_portal_summary() -> dict:
+	require_feature("buyer_portal", "Buyer Portal")
+	customer = _get_portal_customer()
+
+	agreements = frappe.get_all(
+		"Property Sale Agreement",
+		filters={"buyer": customer, "docstatus": ["<", 2]},
+		fields=[
+			"name",
+			"property",
+			"property_unit",
+			"agreement_date",
+			"selling_currency",
+			"agreed_selling_price",
+			"discount_amount",
+			"total_amount_paid",
+			"agreement_status",
+			"ownership_transfer_status",
+		],
+		order_by="agreement_date desc",
+	)
+	agr_names = [a.name for a in agreements] or ["__none__"]
+	instalments = frappe.get_all(
+		"Property Sale Instalment",
+		filters={"parent": ["in", agr_names]},
+		fields=["parent", "instalment_number", "due_date", "instalment_amount", "amount_paid", "outstanding_amount", "status"],
+		order_by="due_date asc",
+	)
+	return {
+		"buyer": customer,
+		"agreements": agreements,
+		"instalments": instalments,
 	}

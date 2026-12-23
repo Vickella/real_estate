@@ -132,3 +132,10 @@ class RealEstateCompanySettings(Document):
 
 	def on_update(self) -> None:
 		frappe.clear_cache(doctype="Real Estate Company Settings")
+		if self.revenue_recognition_policy == "Over Time (Percentage of Completion)":
+			frappe.throw(
+				_(
+					"Over Time (Percentage of Completion) revenue recognition is not supported in this release. "
+					"Please select 'On Transfer of Control' or 'On Full Settlement'."
+				)
+			)

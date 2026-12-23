@@ -115,6 +115,22 @@ def _charge_applies_to_period(charge, period_start: date, period_end: date) -> b
 	return True
 
 
+def _charge_multiplier(charge, lease_frequency: str, period_start: date, period_end: date) -> float:
+	"""Scale a charge rate accurately when charge frequency differs from lease billing frequency."""
+	c_freq = charge.billing_frequency or lease_frequency
+	if c_freq == "One-Off" or c_freq == lease_frequency:
+		return 1.0
+	lease_months = FREQUENCY_MONTHS.get(lease_frequency, 1)
+	charge_months = FREQUENCY_MONTHS.get(c_freq, 1)
+	if charge_months <= lease_months:
+		return flt(lease_months / charge_months, 4)
+	# e.g. Annual charge on a Monthly lease: only bill in the anniversary month of effective_from or period_start
+	anchor = getdate(charge.effective_from) if charge.effective_from else period_start
+	if period_start.month == anchor.month:
+		return 1.0
+	return 0.0
+
+
 def build_billing_schedule(lease_doc, preserve_invoiced: bool = True) -> list[dict]:
 	"""Generate deterministic billing schedule rows for a Lease Agreement."""
 	start_date = getdate(lease_doc.billing_start_date or lease_doc.lease_start_date)
@@ -166,7 +182,8 @@ def build_billing_schedule(lease_doc, preserve_invoiced: bool = True) -> list[di
 		additional = 0.0
 		for charge in lease_doc.get("lease_charges") or []:
 			if _charge_applies_to_period(charge, cursor, period_end):
-				additional += flt(charge.rate) * flt(charge.quantity or 1)
+				mult = _charge_multiplier(charge, frequency, cursor, period_end)
+				additional += flt(charge.rate) * flt(charge.quantity or 1) * mult
 		additional = flt(additional, 2)
 
 		invoice_date = cursor if billing_mode == "In Advance" else period_end
@@ -336,6 +353,14 @@ def generate_invoice_for_schedule_row(
 		if _charge_applies_to_period(
 			charge, getdate(target_row.billing_period_start), getdate(target_row.billing_period_end)
 		):
+			mult = _charge_multiplier(
+				charge,
+				lease.billing_frequency or "Monthly",
+				getdate(target_row.billing_period_start),
+				getdate(target_row.billing_period_end),
+			)
+			if mult <= 0:
+				continue
 			ch_account = (
 				income_account
 				if is_agency
@@ -346,7 +371,7 @@ def generate_invoice_for_schedule_row(
 				{
 					"item_code": charge.item,
 					"description": charge.description or charge.charge_type,
-					"qty": flt(charge.quantity or 1),
+					"qty": flt(charge.quantity or 1) * mult,
 					"rate": flt(charge.rate),
 					"income_account": ch_account,
 					"cost_center": cost_center,
@@ -355,7 +380,12 @@ def generate_invoice_for_schedule_row(
 			)
 
 	if not si.items:
-		frappe.throw(_("Billing period has zero billable amount; cannot create empty Sales Invoice."))
+		frappe.db.set_value(
+			"Lease Billing Schedule",
+			target_row.name,
+			{"billing_status": "Skipped", "last_processing_attempt": now_datetime(), "error_message": "Zero billable amount"},
+		)
+		return ""
 
 	si.remarks = f"Lease {lease.name} | {target_row.billing_period_start} to {target_row.billing_period_end} {marker}"
 	apply_property_dimensions(si, property_name=lease.property, property_unit=lease.property_unit)
@@ -366,12 +396,13 @@ def generate_invoice_for_schedule_row(
 	if submit:
 		si.submit()
 
+	new_status = "Invoiced" if submit else "Draft Generated"
 	frappe.db.set_value(
 		"Lease Billing Schedule",
 		target_row.name,
 		{
 			"sales_invoice": si.name,
-			"billing_status": "Invoiced",
+			"billing_status": new_status,
 			"tax_amount": flt(si.total_taxes_and_charges),
 			"total_expected_amount": flt(si.grand_total),
 			"last_processing_attempt": now_datetime(),
@@ -466,3 +497,35 @@ def recognise_advance_rental_income(
 		submit=True,
 	)
 	return je.name
+
+
+def run_daily_lease_lifecycle() -> dict[str, int]:
+	"""Daily job: activate Scheduled leases on start date and expire ended leases."""
+	today_date = getdate(nowdate())
+	activated = 0
+	expired = 0
+
+	scheduled = frappe.get_all(
+		"Lease Agreement",
+		filters={"docstatus": 1, "lease_status": "Scheduled", "lease_start_date": ["<=", today_date]},
+		pluck="name",
+	)
+	for name in scheduled:
+		doc = frappe.get_doc("Lease Agreement", name)
+		if is_feature_enabled("lease_management", company=doc.company):
+			doc.activate_lease()
+			activated += 1
+
+	ended = frappe.get_all(
+		"Lease Agreement",
+		filters={"docstatus": 1, "lease_status": ["in", ["Active", "Expiring"]], "lease_end_date": ["<", today_date]},
+		pluck="name",
+	)
+	for name in ended:
+		doc = frappe.get_doc("Lease Agreement", name)
+		if not frappe.db.exists("Lease Agreement", {"renewed_from_lease": name, "docstatus": 1}):
+			doc.db_set("lease_status", "Expired")
+			doc._release_units()
+			expired += 1
+
+	return {"activated": activated, "expired": expired}

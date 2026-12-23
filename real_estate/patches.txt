@@ -1,1 +1,2 @@
 # Patches for real_estate
+real_estate.patches.v0_2_0.init_workspace_visibility_settings

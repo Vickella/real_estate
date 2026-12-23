@@ -13,9 +13,12 @@ ROLES = [
 	"Real Estate Accountant",
 	"Rental Cashier",
 	"Sales Officer",
+	"Development Manager",
 	"Maintenance Officer",
+	"Internal Auditor",
 	"Tenant Portal User",
 	"Landlord Portal User",
+	"Buyer Portal User",
 ]
 
 DEFAULT_PROPERTY_TYPES = [
@@ -136,6 +139,8 @@ CUSTOM_FIELDS = {
 
 def after_install() -> None:
 	"""Idempotent post-install setup for VerityProperty."""
+	from real_estate.services.workspace import apply_recommended_configuration
+
 	ensure_roles()
 	ensure_uoms()
 	ensure_custom_fields()
@@ -143,16 +148,21 @@ def after_install() -> None:
 	ensure_service_items()
 	ensure_accounting_dimensions()
 	ensure_settings()
+	apply_recommended_configuration(force_users=0)
 	frappe.db.commit()
 
 
 def after_migrate() -> None:
 	"""Keep custom fields, roles, and accounting dimensions synchronized on migrate."""
+	from real_estate.services.workspace import apply_recommended_configuration
+
 	ensure_roles()
 	ensure_uoms()
 	ensure_custom_fields()
 	ensure_property_types()
+	ensure_service_items()
 	ensure_accounting_dimensions()
+	apply_recommended_configuration(force_users=0)
 
 
 def ensure_uoms() -> None:
@@ -167,7 +177,7 @@ def ensure_roles() -> None:
 	for role_name in ROLES:
 		if not frappe.db.exists("Role", role_name):
 			role = frappe.get_doc({"doctype": "Role", "role_name": role_name, "desk_access": 1})
-			if role_name in ("Tenant Portal User", "Landlord Portal User"):
+			if role_name in ("Tenant Portal User", "Landlord Portal User", "Buyer Portal User"):
 				role.desk_access = 0
 			role.insert(ignore_permissions=True)
 
@@ -188,7 +198,12 @@ def ensure_service_items() -> None:
 	item_group = frappe.db.get_value("Item Group", {"is_group": 0}, "name") or "Services"
 	if not frappe.db.exists("Item Group", item_group):
 		item_group = "All Item Groups"
+	if not frappe.db.exists("Item Group", item_group):
+		# Fresh ERPNext site before Setup Wizard: Item Groups are created by Setup Wizard.
+		return
 	uom = frappe.db.exists("UOM", "Nos") and "Nos" or frappe.db.get_value("UOM", {}, "name")
+	if not uom:
+		return
 
 	for item_def in DEFAULT_SERVICE_ITEMS:
 		if frappe.db.exists("Item", item_def["item_code"]):

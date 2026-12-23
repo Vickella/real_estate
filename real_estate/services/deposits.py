@@ -72,6 +72,22 @@ def collect_security_deposit(
 	return je.name
 
 
+def on_journal_entry_cancel(doc, method=None) -> None:
+	"""When a Journal Entry linked to a Security Deposit is cancelled, remove the entry and recalculate balances."""
+	linked_rows = frappe.get_all(
+		"Security Deposit Entry",
+		filters={"journal_entry": doc.name},
+		fields=["name", "parent"],
+	)
+	if not linked_rows:
+		return
+	for lr in linked_rows:
+		dep = frappe.get_doc("Security Deposit", lr.parent)
+		dep.deposit_entries = [r for r in dep.deposit_entries if r.name != lr.name]
+		dep.recalculate_balances()
+		dep.save(ignore_permissions=True)
+
+
 def refund_security_deposit(
 	deposit_name: str,
 	amount: float,
@@ -80,8 +96,10 @@ def refund_security_deposit(
 	remarks: str | None = None,
 ) -> str:
 	"""Refund part or all of a held security deposit, validating against available balance."""
-	require_feature("security_deposits", "Security Deposits")
 	dep = frappe.get_doc("Security Deposit", deposit_name)
+	require_feature("security_deposits", "Security Deposits", company=dep.company)
+	frappe.db.sql("SELECT name FROM `tabSecurity Deposit` WHERE name = %s FOR UPDATE", (dep.name,))
+	dep.reload()
 	dep.recalculate_balances()
 	amt = flt(amount)
 	if amt <= 0:
@@ -130,6 +148,22 @@ def refund_security_deposit(
 	return je.name
 
 
+def on_journal_entry_cancel(doc, method=None) -> None:
+	"""When a Journal Entry linked to a Security Deposit is cancelled, remove the entry and recalculate balances."""
+	linked_rows = frappe.get_all(
+		"Security Deposit Entry",
+		filters={"journal_entry": doc.name},
+		fields=["name", "parent"],
+	)
+	if not linked_rows:
+		return
+	for lr in linked_rows:
+		dep = frappe.get_doc("Security Deposit", lr.parent)
+		dep.deposit_entries = [r for r in dep.deposit_entries if r.name != lr.name]
+		dep.recalculate_balances()
+		dep.save(ignore_permissions=True)
+
+
 def apply_deposit_to_invoice(
 	deposit_name: str,
 	sales_invoice: str,
@@ -138,8 +172,10 @@ def apply_deposit_to_invoice(
 	remarks: str | None = None,
 ) -> str:
 	"""Apply available security deposit against an outstanding Sales Invoice via native Journal Entry."""
-	require_feature("security_deposits", "Security Deposits")
 	dep = frappe.get_doc("Security Deposit", deposit_name)
+	require_feature("security_deposits", "Security Deposits", company=dep.company)
+	frappe.db.sql("SELECT name FROM `tabSecurity Deposit` WHERE name = %s FOR UPDATE", (dep.name,))
+	dep.reload()
 	dep.recalculate_balances()
 	amt = flt(amount)
 	if amt <= 0:
@@ -210,3 +246,19 @@ def apply_deposit_to_invoice(
 	dep.recalculate_balances()
 	dep.save()
 	return je.name
+
+
+def on_journal_entry_cancel(doc, method=None) -> None:
+	"""When a Journal Entry linked to a Security Deposit is cancelled, remove the entry and recalculate balances."""
+	linked_rows = frappe.get_all(
+		"Security Deposit Entry",
+		filters={"journal_entry": doc.name},
+		fields=["name", "parent"],
+	)
+	if not linked_rows:
+		return
+	for lr in linked_rows:
+		dep = frappe.get_doc("Security Deposit", lr.parent)
+		dep.deposit_entries = [r for r in dep.deposit_entries if r.name != lr.name]
+		dep.recalculate_balances()
+		dep.save(ignore_permissions=True)

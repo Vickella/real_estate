@@ -75,7 +75,10 @@ class LandlordSettlement(Document):
 		if res.get("fee_journal_entry"):
 			self.db_set("fee_journal_entry", res["fee_journal_entry"])
 		if res.get("payout_journal_entry"):
-			self.db_set("payout_journal_entry", res["payout_journal_entry"])
+			prev = [x.strip() for x in (self.payout_journal_entry or "").split(",") if x.strip()]
+			if res["payout_journal_entry"] not in prev:
+				prev.append(res["payout_journal_entry"])
+			self.db_set("payout_journal_entry", ", ".join(prev))
 			new_paid = flt(self.amount_paid) + amt
 			self.db_set("amount_paid", new_paid)
 			status = "Settled" if new_paid >= flt(self.amount_payable) - 0.01 else "Partially Settled"

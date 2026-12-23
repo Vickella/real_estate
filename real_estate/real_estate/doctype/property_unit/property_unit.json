@@ -39,6 +39,7 @@
   "sales_section",
   "selling_price",
   "selling_currency",
+  "allocated_cost",
   "cb_sale_1",
   "minimum_deposit",
   "default_payment_terms",
@@ -274,6 +275,15 @@
    "fieldtype": "Link",
    "label": "Selling Currency",
    "options": "Currency"
+  },
+  {
+   "default": "0",
+   "description": "Capitalised development or acquisition carrying cost for this unit/stand.",
+   "fieldname": "allocated_cost",
+   "fieldtype": "Currency",
+   "label": "Allocated Inventory / Carrying Cost",
+   "options": "Company:company:default_currency",
+   "read_only": 1
   },
   {
    "fieldname": "cb_sale_1",
