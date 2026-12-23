@@ -160,6 +160,7 @@ def after_migrate() -> None:
 	ensure_uoms()
 	ensure_custom_fields()
 	ensure_property_types()
+	ensure_service_items()
 	ensure_accounting_dimensions()
 	apply_recommended_configuration(force_users=0)
 
@@ -197,7 +198,12 @@ def ensure_service_items() -> None:
 	item_group = frappe.db.get_value("Item Group", {"is_group": 0}, "name") or "Services"
 	if not frappe.db.exists("Item Group", item_group):
 		item_group = "All Item Groups"
+	if not frappe.db.exists("Item Group", item_group):
+		# Fresh ERPNext site before Setup Wizard: Item Groups are created by Setup Wizard.
+		return
 	uom = frappe.db.exists("UOM", "Nos") and "Nos" or frappe.db.get_value("UOM", {}, "name")
+	if not uom:
+		return
 
 	for item_def in DEFAULT_SERVICE_ITEMS:
 		if frappe.db.exists("Item", item_def["item_code"]):
