@@ -139,6 +139,8 @@ CUSTOM_FIELDS = {
 
 def after_install() -> None:
 	"""Idempotent post-install setup for VerityProperty."""
+	from real_estate.services.workspace import apply_recommended_configuration
+
 	ensure_roles()
 	ensure_uoms()
 	ensure_custom_fields()
@@ -146,16 +148,20 @@ def after_install() -> None:
 	ensure_service_items()
 	ensure_accounting_dimensions()
 	ensure_settings()
+	apply_recommended_configuration(force_users=0)
 	frappe.db.commit()
 
 
 def after_migrate() -> None:
 	"""Keep custom fields, roles, and accounting dimensions synchronized on migrate."""
+	from real_estate.services.workspace import apply_recommended_configuration
+
 	ensure_roles()
 	ensure_uoms()
 	ensure_custom_fields()
 	ensure_property_types()
 	ensure_accounting_dimensions()
+	apply_recommended_configuration(force_users=0)
 
 
 def ensure_uoms() -> None:

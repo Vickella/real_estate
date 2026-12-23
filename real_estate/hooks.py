@@ -12,6 +12,7 @@ after_install = "real_estate.install.after_install"
 after_migrate = "real_estate.install.after_migrate"
 
 app_include_css = "/assets/real_estate/css/real_estate.css"
+app_include_js = "/assets/real_estate/js/workspace_visibility.js"
 
 doctype_js = {
 	"Customer": "public/js/customer.js",
