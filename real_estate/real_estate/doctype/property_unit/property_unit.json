@@ -1,0 +1,498 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "overview_tab",
+  "general_section",
+  "naming_series",
+  "unit_code",
+  "unit_name",
+  "property",
+  "cb_gen_1",
+  "company",
+  "unit_type",
+  "unit_status",
+  "available_for",
+  "cb_gen_2",
+  "floor",
+  "block",
+  "unit_number",
+  "dimensions_section",
+  "unit_area",
+  "area_uom",
+  "cb_dim_1",
+  "number_of_bedrooms",
+  "number_of_bathrooms",
+  "cb_dim_2",
+  "current_tenant",
+  "current_lease",
+  "commercial_tab",
+  "rental_section",
+  "standard_rental_amount",
+  "rental_currency",
+  "cb_rent_1",
+  "billing_frequency",
+  "standard_security_deposit",
+  "sales_section",
+  "selling_price",
+  "selling_currency",
+  "cb_sale_1",
+  "minimum_deposit",
+  "default_payment_terms",
+  "stand_tab",
+  "stand_details_section",
+  "stand_number",
+  "land_area",
+  "development_phase",
+  "cb_stand_1",
+  "servicing_status",
+  "survey_reference",
+  "title_reference",
+  "cb_stand_2",
+  "road_access",
+  "water_availability",
+  "sewerage_availability",
+  "electricity_availability",
+  "ownership_transfer_status",
+  "governance_section",
+  "allow_status_override",
+  "status_override_reason",
+  "status_override_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Unit Details"
+  },
+  {
+   "default": "UNIT-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "UNIT-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "unit_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "unit_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Property",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "property.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_gen_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Apartment",
+   "fieldname": "unit_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Unit Type",
+   "options": "Shop\nOffice\nApartment\nHouse\nWarehouse\nParking Space\nResidential Stand\nCommercial Stand\nIndustrial Stand\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "Available",
+   "fieldname": "unit_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Unit Status",
+   "options": "Available\nReserved\nOccupied\nUnder Maintenance\nUnder Development\nSale in Progress\nSold\nInactive"
+  },
+  {
+   "default": "Rent",
+   "fieldname": "available_for",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Available For",
+   "options": "Rent\nSale\nBoth\nInternal Use",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_gen_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "floor",
+   "fieldtype": "Data",
+   "label": "Floor"
+  },
+  {
+   "fieldname": "block",
+   "fieldtype": "Data",
+   "label": "Block"
+  },
+  {
+   "fieldname": "unit_number",
+   "fieldtype": "Data",
+   "label": "Unit Number"
+  },
+  {
+   "fieldname": "dimensions_section",
+   "fieldtype": "Section Break",
+   "label": "Area & Occupancy"
+  },
+  {
+   "fieldname": "unit_area",
+   "fieldtype": "Float",
+   "label": "Unit Area"
+  },
+  {
+   "default": "Square Metre",
+   "fieldname": "area_uom",
+   "fieldtype": "Link",
+   "label": "Area UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "cb_dim_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:['Apartment','House'].includes(doc.unit_type)",
+   "fieldname": "number_of_bedrooms",
+   "fieldtype": "Int",
+   "label": "Number of Bedrooms"
+  },
+  {
+   "depends_on": "eval:['Apartment','House'].includes(doc.unit_type)",
+   "fieldname": "number_of_bathrooms",
+   "fieldtype": "Float",
+   "label": "Number of Bathrooms",
+   "precision": "1"
+  },
+  {
+   "fieldname": "cb_dim_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_tenant",
+   "fieldtype": "Link",
+   "label": "Current Tenant",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_lease",
+   "fieldtype": "Link",
+   "label": "Current Lease",
+   "options": "Lease Agreement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "commercial_tab",
+   "fieldtype": "Tab Break",
+   "label": "Commercial Terms"
+  },
+  {
+   "depends_on": "eval:['Rent','Both'].includes(doc.available_for)",
+   "fieldname": "rental_section",
+   "fieldtype": "Section Break",
+   "label": "Rental Defaults"
+  },
+  {
+   "fieldname": "standard_rental_amount",
+   "fieldtype": "Currency",
+   "label": "Standard Rental Amount",
+   "options": "rental_currency"
+  },
+  {
+   "fieldname": "rental_currency",
+   "fieldtype": "Link",
+   "label": "Rental Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb_rent_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "billing_frequency",
+   "fieldtype": "Select",
+   "label": "Billing Frequency",
+   "options": "Weekly\nMonthly\nQuarterly\nHalf-Yearly\nAnnually"
+  },
+  {
+   "fieldname": "standard_security_deposit",
+   "fieldtype": "Currency",
+   "label": "Standard Security Deposit",
+   "options": "rental_currency"
+  },
+  {
+   "depends_on": "eval:['Sale','Both'].includes(doc.available_for)",
+   "fieldname": "sales_section",
+   "fieldtype": "Section Break",
+   "label": "Sales Defaults"
+  },
+  {
+   "fieldname": "selling_price",
+   "fieldtype": "Currency",
+   "label": "Selling Price",
+   "options": "selling_currency"
+  },
+  {
+   "fieldname": "selling_currency",
+   "fieldtype": "Link",
+   "label": "Selling Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb_sale_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "minimum_deposit",
+   "fieldtype": "Currency",
+   "label": "Minimum Deposit",
+   "options": "selling_currency"
+  },
+  {
+   "fieldname": "default_payment_terms",
+   "fieldtype": "Link",
+   "label": "Default Payment Terms",
+   "options": "Payment Terms Template"
+  },
+  {
+   "depends_on": "eval:['Residential Stand','Commercial Stand','Industrial Stand'].includes(doc.unit_type)",
+   "fieldname": "stand_tab",
+   "fieldtype": "Tab Break",
+   "label": "Stand Details"
+  },
+  {
+   "fieldname": "stand_details_section",
+   "fieldtype": "Section Break",
+   "label": "Stand & Servicing Information"
+  },
+  {
+   "fieldname": "stand_number",
+   "fieldtype": "Data",
+   "label": "Stand Number"
+  },
+  {
+   "fieldname": "land_area",
+   "fieldtype": "Float",
+   "label": "Land Area"
+  },
+  {
+   "fieldname": "development_phase",
+   "fieldtype": "Data",
+   "label": "Development Phase"
+  },
+  {
+   "fieldname": "cb_stand_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Unserviced",
+   "fieldname": "servicing_status",
+   "fieldtype": "Select",
+   "label": "Servicing Status",
+   "options": "Unserviced\nPartially Serviced\nFully Serviced\nCompliance Certified"
+  },
+  {
+   "fieldname": "survey_reference",
+   "fieldtype": "Data",
+   "label": "Survey Reference"
+  },
+  {
+   "fieldname": "title_reference",
+   "fieldtype": "Data",
+   "label": "Title Reference"
+  },
+  {
+   "fieldname": "cb_stand_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "road_access",
+   "fieldtype": "Check",
+   "label": "Road Access"
+  },
+  {
+   "default": "0",
+   "fieldname": "water_availability",
+   "fieldtype": "Check",
+   "label": "Water Availability"
+  },
+  {
+   "default": "0",
+   "fieldname": "sewerage_availability",
+   "fieldtype": "Check",
+   "label": "Sewerage Availability"
+  },
+  {
+   "default": "0",
+   "fieldname": "electricity_availability",
+   "fieldtype": "Check",
+   "label": "Electricity Availability"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "ownership_transfer_status",
+   "fieldtype": "Select",
+   "label": "Ownership Transfer Status",
+   "options": "Not Started\nRates Clearance\nCession / Conveyancing\nDeed Lodged\nTransferred"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "governance_section",
+   "fieldtype": "Section Break",
+   "label": "Manager Status Override"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_status_override",
+   "fieldtype": "Check",
+   "label": "Manager Approved Status Override"
+  },
+  {
+   "depends_on": "eval:doc.allow_status_override",
+   "fieldname": "status_override_reason",
+   "fieldtype": "Small Text",
+   "label": "Override Reason",
+   "mandatory_depends_on": "eval:doc.allow_status_override"
+  },
+  {
+   "depends_on": "eval:doc.allow_status_override",
+   "fieldname": "status_override_by",
+   "fieldtype": "Link",
+   "label": "Override Approved By",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Lease Agreement",
+   "link_fieldname": "property_unit"
+  },
+  {
+   "link_doctype": "Property Sale Agreement",
+   "link_fieldname": "property_unit"
+  },
+  {
+   "link_doctype": "Property Maintenance",
+   "link_fieldname": "property_unit"
+  },
+  {
+   "link_doctype": "Property Inspection",
+   "link_fieldname": "property_unit"
+  },
+  {
+   "link_doctype": "Utility Meter",
+   "link_fieldname": "property_unit"
+  }
+ ],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property Unit",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Leasing Officer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales Officer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Accountant"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Maintenance Officer"
+  },
+  {
+   "read": 1,
+   "role": "Landlord Portal User"
+  }
+ ],
+ "search_fields": "unit_name,unit_code,property,stand_number",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "unit_name"
+}

@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:property_type_name",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "property_type_name",
+  "category",
+  "cb_1",
+  "is_land",
+  "is_active",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "property_type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Property Type Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Residential",
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Residential\nCommercial\nIndustrial\nAgricultural\nMixed Use\nLand\nDevelopment Estate\nOther"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_land",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Land / Stand"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Active"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Real Estate Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Property Manager"
+  },
+  {
+   "read": 1,
+   "role": "Leasing Officer"
+  },
+  {
+   "read": 1,
+   "role": "Sales Officer"
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

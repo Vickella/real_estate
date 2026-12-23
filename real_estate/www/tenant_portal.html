@@ -1,0 +1,40 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="container my-5">
+	<h2>{{ _("Tenant Self-Service Portal") }}</h2>
+	{% if not portal_enabled %}
+		<div class="alert alert-warning">{{ _("Tenant Portal is currently disabled.") }}</div>
+	{% else %}
+		<div id="tenant-portal-root" class="mt-4">{{ _("Loading your tenancy details...") }}</div>
+		<script>
+			frappe.ready(() => {
+				frappe.call({
+					method: "real_estate.api.portal.get_tenant_portal_summary",
+					callback(r) {
+						const root = document.getElementById("tenant-portal-root");
+						if (!r.message) {
+							root.innerHTML = `<div class="alert alert-danger">${__("Unable to load tenant records.")}</div>`;
+							return;
+						}
+						const d = r.message;
+						root.innerHTML = `
+							<h5>${__("Active & Historical Leases")}</h5>
+							<ul class="list-group mb-4">
+								${d.leases.map(l => `<li class="list-group-item d-flex justify-content-between"><span>${frappe.utils.escape_html(l.name)} (${frappe.utils.escape_html(l.property)})</span><span>${l.lease_status} | ${l.currency} ${l.rental_amount}</span></li>`).join("") || `<li class="list-group-item text-muted">${__("No leases")}</li>`}
+							</ul>
+							<h5>${__("Invoices")}</h5>
+							<ul class="list-group mb-4">
+								${d.invoices.map(i => `<li class="list-group-item d-flex justify-content-between"><span>${frappe.utils.escape_html(i.name)} (${i.posting_date})</span><span>${i.status} | ${__("Outstanding")}: ${i.currency} ${i.outstanding_amount}</span></li>`).join("") || `<li class="list-group-item text-muted">${__("No invoices")}</li>`}
+							</ul>
+							<h5>${__("Security Deposits")}</h5>
+							<ul class="list-group mb-4">
+								${d.deposits.map(dep => `<li class="list-group-item d-flex justify-content-between"><span>${frappe.utils.escape_html(dep.name)}</span><span>${dep.deposit_status} | ${__("Balance")}: ${dep.currency} ${dep.deposit_balance}</span></li>`).join("") || `<li class="list-group-item text-muted">${__("No deposits")}</li>`}
+							</ul>
+						`;
+					}
+				});
+			});
+		</script>
+	{% endif %}
+</div>
+{% endblock %}

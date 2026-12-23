@@ -1,0 +1,30 @@
+{
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "Page",
+ "icon": "fa fa-money",
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "rental-collections",
+ "owner": "Administrator",
+ "page_name": "rental-collections",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Real Estate Manager"
+  },
+  {
+   "role": "Property Manager"
+  },
+  {
+   "role": "Rental Cashier"
+  },
+  {
+   "role": "Real Estate Accountant"
+  }
+ ],
+ "standard": "Yes",
+ "title": "Rental Collections"
+}

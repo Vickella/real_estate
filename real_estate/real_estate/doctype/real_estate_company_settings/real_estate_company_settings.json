@@ -1,0 +1,381 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "company_section",
+  "company",
+  "default_currency",
+  "cb_comp_1",
+  "property_accounting_policy",
+  "valuation_policy",
+  "cb_comp_2",
+  "revenue_recognition_policy",
+  "auto_posting_enabled",
+  "defaults_section",
+  "default_cost_center",
+  "default_rental_item",
+  "default_service_charge_item",
+  "cb_def_1",
+  "default_water_item",
+  "default_electricity_item",
+  "default_management_fee_item",
+  "cb_def_2",
+  "default_sales_tax_template",
+  "default_purchase_tax_template",
+  "income_accounts_tab",
+  "income_accounts_section",
+  "rental_income_account",
+  "service_charge_income_account",
+  "utility_recovery_account",
+  "cb_inc_1",
+  "property_sales_revenue_account",
+  "property_management_fee_income_account",
+  "commission_income_account",
+  "receivables_liabilities_tab",
+  "receivable_liability_section",
+  "tenant_receivable_account",
+  "tenant_security_deposit_liability_account",
+  "customer_advance_liability_account",
+  "rental_income_received_in_advance_account",
+  "cb_rl_1",
+  "landlord_funds_payable_account",
+  "client_funds_bank_account",
+  "landlord_fee_receivable_account",
+  "assets_wip_tab",
+  "assets_wip_section",
+  "property_development_wip_account",
+  "property_inventory_account",
+  "investment_property_account",
+  "cb_aw_1",
+  "property_fair_value_gain_account",
+  "property_fair_value_loss_account",
+  "property_cost_of_sales_account"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "Company & Policies"
+  },
+  {
+   "fieldname": "company_section",
+   "fieldtype": "Section Break",
+   "label": "Company & Accounting Policies"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Default Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_comp_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "IFRS Full",
+   "fieldname": "property_accounting_policy",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Property Accounting Policy",
+   "options": "IFRS Full\nIFRS for SMEs\nCash Basis / Simplified\nCustom"
+  },
+  {
+   "default": "Cost Model",
+   "fieldname": "valuation_policy",
+   "fieldtype": "Select",
+   "label": "Investment Property Valuation Policy",
+   "options": "Cost Model\nFair Value Model (IAS 40)"
+  },
+  {
+   "fieldname": "cb_comp_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "On Transfer of Control",
+   "fieldname": "revenue_recognition_policy",
+   "fieldtype": "Select",
+   "label": "Property Sales Revenue Policy",
+   "options": "On Transfer of Control\nOn Full Settlement\nOver Time (Percentage of Completion)"
+  },
+  {
+   "default": "0",
+   "description": "Enable only after all required company accounts are configured and verified.",
+   "fieldname": "auto_posting_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Automatic Financial Posting"
+  },
+  {
+   "fieldname": "defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Operational Items & Tax Defaults"
+  },
+  {
+   "fieldname": "default_cost_center",
+   "fieldtype": "Link",
+   "label": "Default Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "default_rental_item",
+   "fieldtype": "Link",
+   "label": "Default Rental Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "default_service_charge_item",
+   "fieldtype": "Link",
+   "label": "Default Service Charge Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "cb_def_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_water_item",
+   "fieldtype": "Link",
+   "label": "Default Water Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "default_electricity_item",
+   "fieldtype": "Link",
+   "label": "Default Electricity Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "default_management_fee_item",
+   "fieldtype": "Link",
+   "label": "Default Management Fee Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "cb_def_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_sales_tax_template",
+   "fieldtype": "Link",
+   "label": "Default Sales Taxes and Charges Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "default_purchase_tax_template",
+   "fieldtype": "Link",
+   "label": "Default Purchase Taxes and Charges Template",
+   "options": "Purchase Taxes and Charges Template"
+  },
+  {
+   "fieldname": "income_accounts_tab",
+   "fieldtype": "Tab Break",
+   "label": "Income Accounts"
+  },
+  {
+   "fieldname": "income_accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Revenue & Fee Accounts"
+  },
+  {
+   "fieldname": "rental_income_account",
+   "fieldtype": "Link",
+   "label": "Rental Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "service_charge_income_account",
+   "fieldtype": "Link",
+   "label": "Service Charge Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "utility_recovery_account",
+   "fieldtype": "Link",
+   "label": "Utility Recovery Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_inc_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "property_sales_revenue_account",
+   "fieldtype": "Link",
+   "label": "Property Sales Revenue Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "property_management_fee_income_account",
+   "fieldtype": "Link",
+   "label": "Property Management Fee Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "commission_income_account",
+   "fieldtype": "Link",
+   "label": "Commission Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "receivables_liabilities_tab",
+   "fieldtype": "Tab Break",
+   "label": "Receivables, Deposits & Agency"
+  },
+  {
+   "fieldname": "receivable_liability_section",
+   "fieldtype": "Section Break",
+   "label": "Receivable, Liability & Client Funds Accounts"
+  },
+  {
+   "fieldname": "tenant_receivable_account",
+   "fieldtype": "Link",
+   "label": "Tenant Receivable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "tenant_security_deposit_liability_account",
+   "fieldtype": "Link",
+   "label": "Tenant Security Deposit Liability Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "customer_advance_liability_account",
+   "fieldtype": "Link",
+   "label": "Customer Advance Liability Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "rental_income_received_in_advance_account",
+   "fieldtype": "Link",
+   "label": "Rental Income Received in Advance Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_rl_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "landlord_funds_payable_account",
+   "fieldtype": "Link",
+   "label": "Landlord Funds Payable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "client_funds_bank_account",
+   "fieldtype": "Link",
+   "label": "Client Funds Bank Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "landlord_fee_receivable_account",
+   "fieldtype": "Link",
+   "label": "Landlord Fee Receivable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "assets_wip_tab",
+   "fieldtype": "Tab Break",
+   "label": "Assets, WIP & Valuations"
+  },
+  {
+   "fieldname": "assets_wip_section",
+   "fieldtype": "Section Break",
+   "label": "Development, Inventory, Investment Property & Valuation Accounts"
+  },
+  {
+   "fieldname": "property_development_wip_account",
+   "fieldtype": "Link",
+   "label": "Property Development WIP Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "property_inventory_account",
+   "fieldtype": "Link",
+   "label": "Property Inventory Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "investment_property_account",
+   "fieldtype": "Link",
+   "label": "Investment Property Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_aw_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "property_fair_value_gain_account",
+   "fieldtype": "Link",
+   "label": "Property Fair Value Gain Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "property_fair_value_loss_account",
+   "fieldtype": "Link",
+   "label": "Property Fair Value Loss Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "property_cost_of_sales_account",
+   "fieldtype": "Link",
+   "label": "Property Cost of Sales Account",
+   "options": "Account"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Real Estate Company Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Real Estate Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Real Estate Accountant",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Property Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

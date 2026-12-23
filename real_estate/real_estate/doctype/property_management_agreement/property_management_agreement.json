@@ -1,0 +1,261 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "naming_series",
+  "company",
+  "landlord",
+  "landlord_name",
+  "cb_1",
+  "agreement_start_date",
+  "agreement_end_date",
+  "currency",
+  "agreement_status",
+  "cb_2",
+  "fee_calculation_method",
+  "management_fee_percentage",
+  "fixed_management_fee",
+  "settlement_frequency",
+  "minimum_settlement_amount",
+  "properties_section",
+  "properties_covered",
+  "terms_section",
+  "authorised_expense_policy",
+  "bank_details_reference",
+  "cb_3",
+  "signed_agreement",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Management Agreement"
+  },
+  {
+   "default": "PMA-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "PMA-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Managing Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "landlord",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Landlord (Supplier)",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "landlord.supplier_name",
+   "fieldname": "landlord_name",
+   "fieldtype": "Data",
+   "label": "Landlord Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "agreement_start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Agreement Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "agreement_end_date",
+   "fieldtype": "Date",
+   "label": "Agreement End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "agreement_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Agreement Status",
+   "options": "Draft\nActive\nExpired\nTerminated\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Percentage of Eligible Rent Collected",
+   "fieldname": "fee_calculation_method",
+   "fieldtype": "Select",
+   "label": "Fee Calculation Method",
+   "options": "Percentage of Eligible Rent Collected\nFixed Monthly Management Fee\nSeparately Approved Service Fees\nCombination",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:['Percentage of Eligible Rent Collected','Combination'].includes(doc.fee_calculation_method)",
+   "fieldname": "management_fee_percentage",
+   "fieldtype": "Percent",
+   "label": "Management Fee %"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:['Fixed Monthly Management Fee','Combination'].includes(doc.fee_calculation_method)",
+   "fieldname": "fixed_management_fee",
+   "fieldtype": "Currency",
+   "label": "Fixed Management Fee",
+   "options": "currency"
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "settlement_frequency",
+   "fieldtype": "Select",
+   "label": "Settlement Frequency",
+   "options": "Monthly\nQuarterly\nOn Demand"
+  },
+  {
+   "default": "0",
+   "fieldname": "minimum_settlement_amount",
+   "fieldtype": "Currency",
+   "label": "Minimum Settlement Amount",
+   "options": "currency"
+  },
+  {
+   "fieldname": "properties_section",
+   "fieldtype": "Section Break",
+   "label": "Properties Covered"
+  },
+  {
+   "fieldname": "properties_covered",
+   "fieldtype": "Table",
+   "label": "Properties Covered",
+   "options": "Property Management Property",
+   "reqd": 1
+  },
+  {
+   "fieldname": "terms_section",
+   "fieldtype": "Section Break",
+   "label": "Policy & Attachments"
+  },
+  {
+   "fieldname": "authorised_expense_policy",
+   "fieldtype": "Small Text",
+   "label": "Authorised Expense Policy"
+  },
+  {
+   "fieldname": "bank_details_reference",
+   "fieldtype": "Data",
+   "label": "Bank Details Reference"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_agreement",
+   "fieldtype": "Attach",
+   "label": "Signed Agreement"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Property Management Agreement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Landlord Settlement",
+   "link_fieldname": "management_agreement"
+  }
+ ],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property Management Agreement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Landlord Portal User"
+  }
+ ],
+ "search_fields": "landlord_name,company",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "landlord_name"
+}

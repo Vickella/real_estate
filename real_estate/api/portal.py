@@ -1,0 +1,140 @@
+"""Server-side isolated Tenant and Landlord Portal APIs."""
+
+from __future__ import annotations
+
+import frappe
+from frappe import _
+
+from real_estate.services.settings import require_feature
+
+
+def _get_portal_customer() -> str:
+	if frappe.session.user == "Guest":
+		frappe.throw(_("Authentication required."), frappe.AuthenticationError)
+	customer = frappe.db.get_value(
+		"Portal User", {"user": frappe.session.user, "parenttype": "Customer"}, "parent"
+	)
+	if not customer:
+		frappe.throw(_("No Tenant Customer profile is linked to your user account."), frappe.PermissionError)
+	return customer
+
+
+def _get_portal_supplier() -> str:
+	if frappe.session.user == "Guest":
+		frappe.throw(_("Authentication required."), frappe.AuthenticationError)
+	supplier = frappe.db.get_value(
+		"Portal User", {"user": frappe.session.user, "parenttype": "Supplier"}, "parent"
+	)
+	if not supplier:
+		frappe.throw(_("No Landlord Supplier profile is linked to your user account."), frappe.PermissionError)
+	return supplier
+
+
+@frappe.whitelist()
+def get_tenant_portal_summary() -> dict:
+	require_feature("tenant_portal", "Tenant Portal")
+	customer = _get_portal_customer()
+
+	leases = frappe.get_all(
+		"Lease Agreement",
+		filters={"tenant": customer, "docstatus": 1},
+		fields=["name", "property", "property_unit", "lease_start_date", "lease_end_date", "rental_amount", "currency", "lease_status"],
+		order_by="lease_start_date desc",
+	)
+	invoices = frappe.get_all(
+		"Sales Invoice",
+		filters={"customer": customer, "docstatus": 1},
+		fields=["name", "posting_date", "due_date", "grand_total", "outstanding_amount", "currency", "status"],
+		order_by="posting_date desc",
+		limit=50,
+	)
+	deposits = frappe.get_all(
+		"Security Deposit",
+		filters={"tenant": customer},
+		fields=["name", "lease_agreement", "required_amount", "amount_received", "deposit_balance", "currency", "deposit_status"],
+	)
+	maintenance = frappe.get_all(
+		"Property Maintenance",
+		filters={"tenant": customer},
+		fields=["name", "property", "property_unit", "maintenance_category", "priority", "maintenance_status", "reported_date"],
+		order_by="reported_date desc",
+		limit=30,
+	)
+	return {
+		"customer": customer,
+		"leases": leases,
+		"invoices": invoices,
+		"deposits": deposits,
+		"maintenance": maintenance,
+	}
+
+
+@frappe.whitelist()
+def submit_tenant_maintenance_request(lease_name: str, category: str, description: str, priority: str = "Medium") -> str:
+	require_feature("tenant_portal", "Tenant Portal")
+	require_feature("property_maintenance", "Property Maintenance")
+	customer = _get_portal_customer()
+
+	lease = frappe.db.get_value(
+		"Lease Agreement",
+		lease_name,
+		["tenant", "company", "property", "property_unit", "docstatus"],
+		as_dict=True,
+	)
+	if not lease or lease.docstatus != 1 or lease.tenant != customer:
+		frappe.throw(_("You are not authorised to log maintenance for this lease."), frappe.PermissionError)
+
+	doc = frappe.get_doc(
+		{
+			"doctype": "Property Maintenance",
+			"company": lease.company,
+			"property": lease.property,
+			"property_unit": lease.property_unit,
+			"lease_agreement": lease_name,
+			"tenant": customer,
+			"maintenance_category": category,
+			"priority": priority,
+			"description": frappe.utils.escape_html(description),
+		}
+	)
+	doc.insert(ignore_permissions=True)
+	return doc.name
+
+
+@frappe.whitelist()
+def get_landlord_portal_summary() -> dict:
+	require_feature("landlord_portal", "Landlord Portal")
+	supplier = _get_portal_supplier()
+
+	properties = frappe.get_all(
+		"Property",
+		filters={"landlord": supplier},
+		fields=["name", "property_name", "company", "property_status", "number_of_units"],
+	)
+	prop_names = [p.name for p in properties] or ["__none__"]
+	units = frappe.get_all(
+		"Property Unit",
+		filters={"property": ["in", prop_names]},
+		fields=["name", "unit_name", "property", "unit_status", "standard_rental_amount", "rental_currency"],
+	)
+	settlements = frappe.get_all(
+		"Landlord Settlement",
+		filters={"landlord": supplier, "docstatus": 1},
+		fields=["name", "settlement_date", "period_start", "period_end", "rental_collections", "management_fees", "amount_payable", "amount_paid", "currency", "settlement_status"],
+		order_by="settlement_date desc",
+		limit=30,
+	)
+	maintenance = frappe.get_all(
+		"Property Maintenance",
+		filters={"property": ["in", prop_names]},
+		fields=["name", "property", "property_unit", "maintenance_category", "maintenance_status", "actual_cost", "approved_by_landlord"],
+		order_by="reported_date desc",
+		limit=30,
+	)
+	return {
+		"landlord": supplier,
+		"properties": properties,
+		"units": units,
+		"settlements": settlements,
+		"maintenance": maintenance,
+	}

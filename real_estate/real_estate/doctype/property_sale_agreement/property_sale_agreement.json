@@ -1,0 +1,371 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "overview_tab",
+  "general_section",
+  "naming_series",
+  "company",
+  "buyer",
+  "buyer_name",
+  "cb_1",
+  "property",
+  "property_unit",
+  "project",
+  "agreement_status",
+  "cb_2",
+  "agreement_date",
+  "expected_completion_date",
+  "ownership_transfer_status",
+  "reservation_section",
+  "is_reservation",
+  "reservation_date",
+  "cb_res_1",
+  "reservation_expiry_date",
+  "reservation_amount",
+  "pricing_tab",
+  "pricing_section",
+  "selling_currency",
+  "agreed_selling_price",
+  "discount_amount",
+  "cb_pr_1",
+  "deposit_required",
+  "payment_plan",
+  "number_of_instalments",
+  "cb_pr_2",
+  "total_amount_paid",
+  "tax_template",
+  "instalments_section",
+  "instalment_schedule",
+  "accounting_tab",
+  "revenue_section",
+  "revenue_recognised",
+  "revenue_journal_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Agreement Details"
+  },
+  {
+   "default": "PSA-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "PSA-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "buyer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Buyer (Customer)",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "buyer.customer_name",
+   "fieldname": "buyer_name",
+   "fieldtype": "Data",
+   "label": "Buyer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Property",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Property Unit / Stand",
+   "options": "Property Unit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "agreement_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Agreement Status",
+   "options": "Draft\nReserved\nReservation Expired\nAgreement Approved\nPayment in Progress\nFully Settled\nTransfer in Progress\nCompleted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "agreement_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Agreement Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_completion_date",
+   "fieldtype": "Date",
+   "label": "Expected Completion Date"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "ownership_transfer_status",
+   "fieldtype": "Select",
+   "label": "Ownership Transfer Status",
+   "options": "Not Started\nRates Clearance\nCession / Conveyancing\nDeed Lodged\nTransferred"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "reservation_section",
+   "fieldtype": "Section Break",
+   "label": "Reservation Controls"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_reservation",
+   "fieldtype": "Check",
+   "label": "Start as Reservation"
+  },
+  {
+   "depends_on": "eval:doc.is_reservation",
+   "fieldname": "reservation_date",
+   "fieldtype": "Date",
+   "label": "Reservation Date"
+  },
+  {
+   "fieldname": "cb_res_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_reservation",
+   "fieldname": "reservation_expiry_date",
+   "fieldtype": "Date",
+   "label": "Reservation Expiry Date"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.is_reservation",
+   "fieldname": "reservation_amount",
+   "fieldtype": "Currency",
+   "label": "Reservation Amount",
+   "options": "selling_currency"
+  },
+  {
+   "fieldname": "pricing_tab",
+   "fieldtype": "Tab Break",
+   "label": "Pricing & Instalments"
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Commercial Terms"
+  },
+  {
+   "fieldname": "selling_currency",
+   "fieldtype": "Link",
+   "label": "Selling Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "agreed_selling_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Agreed Selling Price",
+   "options": "selling_currency",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_amount",
+   "fieldtype": "Currency",
+   "label": "Discount",
+   "options": "selling_currency"
+  },
+  {
+   "fieldname": "cb_pr_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "deposit_required",
+   "fieldtype": "Currency",
+   "label": "Deposit Required",
+   "options": "selling_currency"
+  },
+  {
+   "default": "Monthly Instalments",
+   "fieldname": "payment_plan",
+   "fieldtype": "Select",
+   "label": "Payment Plan",
+   "options": "Cash Sale\nDeposit and Balance\nMonthly Instalments\nCustom Schedule",
+   "reqd": 1
+  },
+  {
+   "default": "12",
+   "depends_on": "eval:doc.payment_plan=='Monthly Instalments'",
+   "fieldname": "number_of_instalments",
+   "fieldtype": "Int",
+   "label": "Number of Instalments"
+  },
+  {
+   "fieldname": "cb_pr_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_amount_paid",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Paid",
+   "options": "selling_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_template",
+   "fieldtype": "Link",
+   "label": "Tax Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "instalments_section",
+   "fieldtype": "Section Break",
+   "label": "Instalment Schedule"
+  },
+  {
+   "fieldname": "instalment_schedule",
+   "fieldtype": "Table",
+   "label": "Instalment Schedule",
+   "options": "Property Sale Instalment"
+  },
+  {
+   "fieldname": "accounting_tab",
+   "fieldtype": "Tab Break",
+   "label": "Revenue & Transfer"
+  },
+  {
+   "fieldname": "revenue_section",
+   "fieldtype": "Section Break",
+   "label": "Revenue Recognition"
+  },
+  {
+   "default": "0",
+   "fieldname": "revenue_recognised",
+   "fieldtype": "Check",
+   "label": "Revenue Recognised",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revenue_journal_entry",
+   "fieldtype": "Link",
+   "label": "Revenue Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Property Sale Agreement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property Sale Agreement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Accountant"
+  }
+ ],
+ "search_fields": "buyer_name,property,property_unit",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "buyer_name"
+}

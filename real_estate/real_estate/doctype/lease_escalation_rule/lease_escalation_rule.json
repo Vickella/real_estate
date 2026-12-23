@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "effective_date",
+  "escalation_method",
+  "percentage",
+  "amount",
+  "new_rental_amount",
+  "applied",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective Date",
+   "reqd": 1
+  },
+  {
+   "default": "Fixed Percentage",
+   "fieldname": "escalation_method",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Escalation Method",
+   "options": "Fixed Percentage\nFixed Amount\nManual New Rental",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.escalation_method=='Fixed Percentage'",
+   "fieldname": "percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Percentage"
+  },
+  {
+   "depends_on": "eval:doc.escalation_method=='Fixed Amount'",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Fixed Increment"
+  },
+  {
+   "depends_on": "eval:doc.escalation_method=='Manual New Rental'",
+   "fieldname": "new_rental_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "New Rental Amount"
+  },
+  {
+   "default": "0",
+   "fieldname": "applied",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Applied",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Notes"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Lease Escalation Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

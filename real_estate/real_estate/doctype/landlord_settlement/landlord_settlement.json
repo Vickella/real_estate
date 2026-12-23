@@ -1,0 +1,308 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "naming_series",
+  "company",
+  "management_agreement",
+  "landlord",
+  "cb_1",
+  "period_start",
+  "period_end",
+  "settlement_date",
+  "currency",
+  "settlement_status",
+  "summary_section",
+  "opening_balance",
+  "rental_collections",
+  "other_collections",
+  "cb_2",
+  "management_fees",
+  "approved_maintenance_expenses",
+  "other_approved_deductions",
+  "cb_3",
+  "previous_settlements",
+  "amount_payable",
+  "amount_paid",
+  "lines_section",
+  "settlement_lines",
+  "accounting_section",
+  "fee_journal_entry",
+  "payout_journal_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Settlement Details"
+  },
+  {
+   "default": "LSET-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "LSET-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "management_agreement",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Management Agreement",
+   "options": "Property Management Agreement",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "management_agreement.landlord",
+   "fieldname": "landlord",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Landlord",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "reqd": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "settlement_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Settlement Date",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "management_agreement.currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "settlement_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nApproved\nPartially Settled\nSettled\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break",
+   "label": "Settlement Summary"
+  },
+  {
+   "default": "0",
+   "fieldname": "opening_balance",
+   "fieldtype": "Currency",
+   "label": "Opening Balance",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "rental_collections",
+   "fieldtype": "Currency",
+   "label": "Rental Collections",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "other_collections",
+   "fieldtype": "Currency",
+   "label": "Other Collections",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "management_fees",
+   "fieldtype": "Currency",
+   "label": "Management Fees",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "approved_maintenance_expenses",
+   "fieldtype": "Currency",
+   "label": "Approved Maintenance",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "other_approved_deductions",
+   "fieldtype": "Currency",
+   "label": "Other Deductions",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "previous_settlements",
+   "fieldtype": "Currency",
+   "label": "Previous Settlements",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "amount_payable",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount Payable",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "amount_paid",
+   "fieldtype": "Currency",
+   "label": "Amount Paid",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lines_section",
+   "fieldtype": "Section Break",
+   "label": "Settlement Lines"
+  },
+  {
+   "fieldname": "settlement_lines",
+   "fieldtype": "Table",
+   "label": "Settlement Lines",
+   "options": "Landlord Settlement Line"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Linked Native Accounting"
+  },
+  {
+   "fieldname": "fee_journal_entry",
+   "fieldtype": "Link",
+   "label": "Fee Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payout_journal_entry",
+   "fieldtype": "Link",
+   "label": "Payout Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Landlord Settlement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 09:00:00.000000",
+   "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Landlord Settlement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Accountant",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Landlord Portal User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,36 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="container my-5">
+	<h2>{{ _("Landlord Self-Service Portal") }}</h2>
+	{% if not portal_enabled %}
+		<div class="alert alert-warning">{{ _("Landlord Portal is currently disabled.") }}</div>
+	{% else %}
+		<div id="landlord-portal-root" class="mt-4">{{ _("Loading your portfolio...") }}</div>
+		<script>
+			frappe.ready(() => {
+				frappe.call({
+					method: "real_estate.api.portal.get_landlord_portal_summary",
+					callback(r) {
+						const root = document.getElementById("landlord-portal-root");
+						if (!r.message) {
+							root.innerHTML = `<div class="alert alert-danger">${__("Unable to load landlord records.")}</div>`;
+							return;
+						}
+						const d = r.message;
+						root.innerHTML = `
+							<h5>${__("Managed Properties")}</h5>
+							<ul class="list-group mb-4">
+								${d.properties.map(p => `<li class="list-group-item d-flex justify-content-between"><span>${frappe.utils.escape_html(p.property_name)}</span><span>${p.property_status} (${p.number_of_units || 0} units)</span></li>`).join("") || `<li class="list-group-item text-muted">${__("No properties")}</li>`}
+							</ul>
+							<h5>${__("Landlord Settlements")}</h5>
+							<ul class="list-group mb-4">
+								${d.settlements.map(s => `<li class="list-group-item d-flex justify-content-between"><span>${frappe.utils.escape_html(s.name)} (${s.period_start} - ${s.period_end})</span><span>${s.settlement_status} | ${__("Payable")}: ${s.currency} ${s.amount_payable}</span></li>`).join("") || `<li class="list-group-item text-muted">${__("No settlements")}</li>`}
+							</ul>
+						`;
+					}
+				});
+			});
+		</script>
+	{% endif %}
+</div>
+{% endblock %}

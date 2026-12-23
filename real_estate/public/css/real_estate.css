@@ -1,0 +1,5 @@
+/* VerityProperty Custom Styles */
+.re-collections-container .frappe-card,
+.re-calendar-wrapper .frappe-card {
+	border-radius: 8px;
+}

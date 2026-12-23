@@ -1,0 +1,186 @@
+{
+ "actions": [],
+ "autoname": "field:meter_identifier",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "meter_identifier",
+  "company",
+  "property",
+  "property_unit",
+  "cb_1",
+  "utility_type",
+  "meter_uom",
+  "billing_method",
+  "meter_status",
+  "cb_2",
+  "initial_reading",
+  "current_reading",
+  "currency",
+  "applicable_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Meter Details"
+  },
+  {
+   "fieldname": "meter_identifier",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Meter Identifier",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Property",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Property Unit",
+   "options": "Property Unit"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Water",
+   "fieldname": "utility_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Utility Type",
+   "options": "Water\nElectricity\nGas\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "Unit",
+   "fieldname": "meter_uom",
+   "fieldtype": "Link",
+   "label": "Meter UOM",
+   "options": "UOM"
+  },
+  {
+   "default": "Individual Meter",
+   "fieldname": "billing_method",
+   "fieldtype": "Select",
+   "label": "Billing Method",
+   "options": "Individual Meter\nShared Meter\nFixed"
+  },
+  {
+   "default": "Active",
+   "fieldname": "meter_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Meter Status",
+   "options": "Active\nReplaced\nDisconnected\nInactive"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "initial_reading",
+   "fieldtype": "Float",
+   "label": "Initial Reading"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_reading",
+   "fieldtype": "Float",
+   "label": "Current Reading",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "applicable_rate",
+   "fieldtype": "Currency",
+   "label": "Applicable Rate per Unit",
+   "options": "currency"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Meter Reading",
+   "link_fieldname": "meter"
+  }
+ ],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Utility Meter",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Maintenance Officer",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

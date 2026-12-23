@@ -1,0 +1,515 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "overview_tab",
+  "general_section",
+  "naming_series",
+  "property_code",
+  "property_name",
+  "cb_gen_1",
+  "company",
+  "property_type",
+  "ownership_type",
+  "cb_gen_2",
+  "property_status",
+  "landlord",
+  "parent_property",
+  "responsible_property_manager",
+  "description_section",
+  "description",
+  "cb_desc_1",
+  "property_image",
+  "location_tab",
+  "location_section",
+  "address",
+  "city",
+  "province",
+  "cb_loc_1",
+  "country",
+  "postal_address",
+  "gps_latitude",
+  "gps_longitude",
+  "cb_loc_2",
+  "title_deed_reference",
+  "surveyor_general_plan_reference",
+  "municipal_reference",
+  "details_tab",
+  "physical_details_section",
+  "land_area",
+  "building_area",
+  "area_uom",
+  "cb_det_1",
+  "number_of_floors",
+  "number_of_units",
+  "construction_status",
+  "cb_det_2",
+  "acquisition_date",
+  "completion_date",
+  "purchase_cost",
+  "valuation_insurance_section",
+  "current_valuation",
+  "last_valuation_date",
+  "cb_val_1",
+  "insurance_reference",
+  "insurance_expiry_date",
+  "accounting_tab",
+  "accounting_section",
+  "accounting_classification",
+  "cost_center",
+  "cb_acc_1",
+  "linked_asset",
+  "linked_project",
+  "applicable_valuation_policy"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General Information"
+  },
+  {
+   "default": "PROP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "PROP-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "property_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "property_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Property Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_gen_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property Type",
+   "options": "Property Type",
+   "reqd": 1
+  },
+  {
+   "default": "Company Owned",
+   "fieldname": "ownership_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Ownership Type",
+   "options": "Company Owned\nThird-Party Managed\nLeased for Subletting\nJoint Ownership\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_gen_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Active",
+   "fieldname": "property_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property Status",
+   "options": "Active\nUnder Development\nUnder Maintenance\nSold\nInactive"
+  },
+  {
+   "depends_on": "eval:doc.ownership_type=='Third-Party Managed'",
+   "fieldname": "landlord",
+   "fieldtype": "Link",
+   "label": "Landlord (Supplier)",
+   "mandatory_depends_on": "eval:doc.ownership_type=='Third-Party Managed'",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "parent_property",
+   "fieldtype": "Link",
+   "label": "Parent Property",
+   "options": "Property"
+  },
+  {
+   "fieldname": "responsible_property_manager",
+   "fieldtype": "Link",
+   "label": "Responsible Property Manager",
+   "options": "User"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description & Media"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "cb_desc_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "property_image",
+   "fieldtype": "Attach Image",
+   "label": "Property Image"
+  },
+  {
+   "fieldname": "location_tab",
+   "fieldtype": "Tab Break",
+   "label": "Location & Title"
+  },
+  {
+   "fieldname": "location_section",
+   "fieldtype": "Section Break",
+   "label": "Address & Registration"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Link",
+   "label": "Address",
+   "options": "Address"
+  },
+  {
+   "fetch_from": "address.city",
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "City"
+  },
+  {
+   "fetch_from": "address.state",
+   "fieldname": "province",
+   "fieldtype": "Data",
+   "label": "Province / State"
+  },
+  {
+   "fieldname": "cb_loc_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "address.country",
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "postal_address",
+   "fieldtype": "Small Text",
+   "label": "Postal Address"
+  },
+  {
+   "fieldname": "gps_latitude",
+   "fieldtype": "Float",
+   "label": "GPS Latitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "gps_longitude",
+   "fieldtype": "Float",
+   "label": "GPS Longitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "cb_loc_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "title_deed_reference",
+   "fieldtype": "Data",
+   "label": "Title Deed Reference"
+  },
+  {
+   "fieldname": "surveyor_general_plan_reference",
+   "fieldtype": "Data",
+   "label": "Surveyor-General Plan Reference"
+  },
+  {
+   "fieldname": "municipal_reference",
+   "fieldtype": "Data",
+   "label": "Municipal Reference"
+  },
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details & Valuation"
+  },
+  {
+   "fieldname": "physical_details_section",
+   "fieldtype": "Section Break",
+   "label": "Physical & Acquisition Details"
+  },
+  {
+   "fieldname": "land_area",
+   "fieldtype": "Float",
+   "label": "Land Area"
+  },
+  {
+   "fieldname": "building_area",
+   "fieldtype": "Float",
+   "label": "Building Area"
+  },
+  {
+   "default": "Square Metre",
+   "fieldname": "area_uom",
+   "fieldtype": "Link",
+   "label": "Area UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "cb_det_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "number_of_floors",
+   "fieldtype": "Int",
+   "label": "Number of Floors"
+  },
+  {
+   "fieldname": "number_of_units",
+   "fieldtype": "Int",
+   "label": "Number of Units",
+   "read_only": 1
+  },
+  {
+   "default": "Completed",
+   "fieldname": "construction_status",
+   "fieldtype": "Select",
+   "label": "Construction Status",
+   "options": "Completed\nUnder Construction\nPlanned\nRenovation"
+  },
+  {
+   "fieldname": "cb_det_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "acquisition_date",
+   "fieldtype": "Date",
+   "label": "Acquisition Date"
+  },
+  {
+   "fieldname": "completion_date",
+   "fieldtype": "Date",
+   "label": "Completion Date"
+  },
+  {
+   "fieldname": "purchase_cost",
+   "fieldtype": "Currency",
+   "label": "Purchase Cost",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "valuation_insurance_section",
+   "fieldtype": "Section Break",
+   "label": "Valuation & Insurance"
+  },
+  {
+   "description": "Derived automatically from approved Property Valuation records.",
+   "fieldname": "current_valuation",
+   "fieldtype": "Currency",
+   "label": "Current Valuation",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_valuation_date",
+   "fieldtype": "Date",
+   "label": "Last Valuation Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_val_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "insurance_reference",
+   "fieldtype": "Data",
+   "label": "Insurance Reference"
+  },
+  {
+   "fieldname": "insurance_expiry_date",
+   "fieldtype": "Date",
+   "label": "Insurance Expiry Date"
+  },
+  {
+   "fieldname": "accounting_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Classification & Costing"
+  },
+  {
+   "default": "Investment Property",
+   "fieldname": "accounting_classification",
+   "fieldtype": "Select",
+   "label": "Accounting Classification",
+   "options": "Investment Property\nOwner-Occupied Property\nProperty Inventory Held for Sale\nProperty Development Work in Progress\nThird-Party Managed Property\nRight-of-Use Property\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "cb_acc_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:['Investment Property','Owner-Occupied Property','Right-of-Use Property'].includes(doc.accounting_classification)",
+   "fieldname": "linked_asset",
+   "fieldtype": "Link",
+   "label": "Linked ERPNext Asset",
+   "options": "Asset"
+  },
+  {
+   "fieldname": "linked_project",
+   "fieldtype": "Link",
+   "label": "Linked Project",
+   "options": "Project"
+  },
+  {
+   "default": "Company Default",
+   "fieldname": "applicable_valuation_policy",
+   "fieldtype": "Select",
+   "label": "Applicable Valuation Policy",
+   "options": "Company Default\nCost Model\nFair Value Model (IAS 40)\nNRV / Lower of Cost and NRV"
+  }
+ ],
+ "image_field": "property_image",
+ "links": [
+  {
+   "link_doctype": "Property Unit",
+   "link_fieldname": "property"
+  },
+  {
+   "link_doctype": "Lease Agreement",
+   "link_fieldname": "property"
+  },
+  {
+   "link_doctype": "Property Sale Agreement",
+   "link_fieldname": "property"
+  },
+  {
+   "link_doctype": "Property Maintenance",
+   "link_fieldname": "property"
+  },
+  {
+   "link_doctype": "Property Inspection",
+   "link_fieldname": "property"
+  },
+  {
+   "link_doctype": "Utility Meter",
+   "link_fieldname": "property"
+  },
+  {
+   "link_doctype": "Property Valuation",
+   "link_fieldname": "property"
+  }
+ ],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Leasing Officer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales Officer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Accountant"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Maintenance Officer"
+  },
+  {
+   "read": 1,
+   "role": "Landlord Portal User"
+  }
+ ],
+ "search_fields": "property_name,property_code,city",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "property_name"
+}

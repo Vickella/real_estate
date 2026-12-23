@@ -1,0 +1,266 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "naming_series",
+  "company",
+  "property",
+  "property_unit",
+  "cb_1",
+  "valuation_date",
+  "valuation_type",
+  "accounting_classification",
+  "approval_status",
+  "cb_2",
+  "valuer",
+  "valuation_method",
+  "currency",
+  "supporting_report",
+  "values_section",
+  "previous_carrying_amount",
+  "previous_fair_value",
+  "cb_3",
+  "current_fair_value",
+  "valuation_movement",
+  "accounting_section",
+  "accounting_treatment",
+  "linked_journal_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Valuation Details"
+  },
+  {
+   "default": "VAL-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "VAL-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Property",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_unit",
+   "fieldtype": "Link",
+   "label": "Property Unit",
+   "options": "Property Unit"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "valuation_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valuation Date",
+   "reqd": 1
+  },
+  {
+   "default": "Indicative Market Value",
+   "fieldname": "valuation_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Valuation Type",
+   "options": "Indicative Market Value\nApproved Accounting Valuation",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "property.accounting_classification",
+   "fieldname": "accounting_classification",
+   "fieldtype": "Data",
+   "label": "Accounting Classification",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Approval Status",
+   "options": "Draft\nApproved\nPosted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valuer",
+   "fieldtype": "Data",
+   "label": "Valuer / Firm"
+  },
+  {
+   "default": "Income Capitalisation",
+   "fieldname": "valuation_method",
+   "fieldtype": "Select",
+   "label": "Valuation Method",
+   "options": "Market Comparison\nIncome Capitalisation\nDepreciated Replacement Cost\nDiscounted Cash Flow\nOther"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supporting_report",
+   "fieldtype": "Attach",
+   "label": "Supporting Report"
+  },
+  {
+   "fieldname": "values_section",
+   "fieldtype": "Section Break",
+   "label": "Valuation Amounts"
+  },
+  {
+   "default": "0",
+   "fieldname": "previous_carrying_amount",
+   "fieldtype": "Currency",
+   "label": "Previous Carrying Amount",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "previous_fair_value",
+   "fieldtype": "Currency",
+   "label": "Previous Fair Value",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_fair_value",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Current Fair Value",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "valuation_movement",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valuation Movement",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting Treatment"
+  },
+  {
+   "default": "No Accounting Posting (Disclosure Only)",
+   "fieldname": "accounting_treatment",
+   "fieldtype": "Select",
+   "label": "Accounting Treatment",
+   "options": "No Accounting Posting (Disclosure Only)\nIAS 40 Fair Value Gain / Loss"
+  },
+  {
+   "fieldname": "linked_journal_entry",
+   "fieldtype": "Link",
+   "label": "Linked Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Property Valuation",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property Valuation",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Accountant",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

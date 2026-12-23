@@ -1,0 +1,358 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "features_tab",
+  "core_features_section",
+  "enable_lease_management",
+  "enable_security_deposits",
+  "enable_property_maintenance",
+  "cb_feat_1",
+  "enable_property_inspections",
+  "enable_utility_billing",
+  "enable_landlord_management",
+  "cb_feat_2",
+  "enable_property_sales",
+  "enable_stand_sales",
+  "enable_property_development",
+  "advanced_features_section",
+  "enable_property_valuation",
+  "enable_automated_billing",
+  "enable_automated_reminders",
+  "cb_feat_3",
+  "enable_tenant_portal",
+  "enable_landlord_portal",
+  "enable_payment_integration",
+  "cb_feat_4",
+  "use_property_unit_dimension",
+  "default_reporting_currency",
+  "defaults_tab",
+  "leasing_defaults_section",
+  "default_billing_frequency",
+  "default_billing_due_day",
+  "default_grace_period_days",
+  "cb_def_1",
+  "default_rental_proration_method",
+  "default_rental_escalation_method",
+  "default_lease_expiry_reminder_days",
+  "cb_def_2",
+  "default_rent_arrears_reminder_frequency",
+  "default_reservation_expiry_days",
+  "default_deposit_policy",
+  "billing_automation_section",
+  "automatic_invoice_generation_mode",
+  "cb_auto_1",
+  "allow_auto_invoice_submission",
+  "notifications_tab",
+  "notification_settings_section",
+  "notification_channels",
+  "enable_staging_notifications",
+  "cb_notif_1",
+  "default_notification_recipients"
+ ],
+ "fields": [
+  {
+   "fieldname": "features_tab",
+   "fieldtype": "Tab Break",
+   "label": "Features"
+  },
+  {
+   "fieldname": "core_features_section",
+   "fieldtype": "Section Break",
+   "label": "Core & Operational Modules"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_lease_management",
+   "fieldtype": "Check",
+   "label": "Enable Lease Management"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_security_deposits",
+   "fieldtype": "Check",
+   "label": "Enable Security Deposits"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_property_maintenance",
+   "fieldtype": "Check",
+   "label": "Enable Property Maintenance"
+  },
+  {
+   "fieldname": "cb_feat_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_property_inspections",
+   "fieldtype": "Check",
+   "label": "Enable Property Inspections"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_utility_billing",
+   "fieldtype": "Check",
+   "label": "Enable Utility Billing"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_landlord_management",
+   "fieldtype": "Check",
+   "label": "Enable Landlord Management"
+  },
+  {
+   "fieldname": "cb_feat_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_property_sales",
+   "fieldtype": "Check",
+   "label": "Enable Property Sales"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_stand_sales",
+   "fieldtype": "Check",
+   "label": "Enable Stand Sales"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_property_development",
+   "fieldtype": "Check",
+   "label": "Enable Property Development"
+  },
+  {
+   "fieldname": "advanced_features_section",
+   "fieldtype": "Section Break",
+   "label": "Advanced, Portals & Automation"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_property_valuation",
+   "fieldtype": "Check",
+   "label": "Enable Property Valuation"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_automated_billing",
+   "fieldtype": "Check",
+   "label": "Enable Automated Billing"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_automated_reminders",
+   "fieldtype": "Check",
+   "label": "Enable Automated Reminders"
+  },
+  {
+   "fieldname": "cb_feat_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_tenant_portal",
+   "fieldtype": "Check",
+   "label": "Enable Tenant Portal"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_landlord_portal",
+   "fieldtype": "Check",
+   "label": "Enable Landlord Portal"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_payment_integration",
+   "fieldtype": "Check",
+   "label": "Enable Payment Integration"
+  },
+  {
+   "fieldname": "cb_feat_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Enable optional Property Unit accounting dimension in addition to Property.",
+   "fieldname": "use_property_unit_dimension",
+   "fieldtype": "Check",
+   "label": "Use Property Unit Accounting Dimension"
+  },
+  {
+   "fieldname": "default_reporting_currency",
+   "fieldtype": "Link",
+   "label": "Default Reporting Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "defaults_tab",
+   "fieldtype": "Tab Break",
+   "label": "Operational Defaults"
+  },
+  {
+   "fieldname": "leasing_defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Leasing & Sales Defaults"
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "default_billing_frequency",
+   "fieldtype": "Select",
+   "label": "Default Billing Frequency",
+   "options": "Weekly\nMonthly\nQuarterly\nHalf-Yearly\nAnnually"
+  },
+  {
+   "default": "1",
+   "fieldname": "default_billing_due_day",
+   "fieldtype": "Int",
+   "label": "Default Billing Due Day"
+  },
+  {
+   "default": "5",
+   "fieldname": "default_grace_period_days",
+   "fieldtype": "Int",
+   "label": "Default Grace Period (Days)"
+  },
+  {
+   "fieldname": "cb_def_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Actual Days in Month",
+   "fieldname": "default_rental_proration_method",
+   "fieldtype": "Select",
+   "label": "Default Rental Proration Method",
+   "options": "Actual Days in Month\n30-Day Month\nNo Proration"
+  },
+  {
+   "default": "None",
+   "fieldname": "default_rental_escalation_method",
+   "fieldtype": "Select",
+   "label": "Default Rental Escalation Method",
+   "options": "None\nFixed Percentage\nFixed Amount\nManual"
+  },
+  {
+   "default": "30",
+   "fieldname": "default_lease_expiry_reminder_days",
+   "fieldtype": "Int",
+   "label": "Default Lease Expiry Reminder (Days)"
+  },
+  {
+   "fieldname": "cb_def_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Weekly",
+   "fieldname": "default_rent_arrears_reminder_frequency",
+   "fieldtype": "Select",
+   "label": "Default Rent Arrears Reminder Frequency",
+   "options": "Daily\nWeekly\nBi-Weekly\nMonthly"
+  },
+  {
+   "default": "7",
+   "fieldname": "default_reservation_expiry_days",
+   "fieldtype": "Int",
+   "label": "Default Reservation Expiry (Days)"
+  },
+  {
+   "fieldname": "default_deposit_policy",
+   "fieldtype": "Small Text",
+   "label": "Default Deposit Policy"
+  },
+  {
+   "fieldname": "billing_automation_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice Generation"
+  },
+  {
+   "default": "Auto Draft",
+   "fieldname": "automatic_invoice_generation_mode",
+   "fieldtype": "Select",
+   "label": "Automatic Invoice Generation Mode",
+   "options": "Manual\nAuto Draft\nAuto Submit"
+  },
+  {
+   "fieldname": "cb_auto_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Must be enabled explicitly before scheduled jobs can auto-submit Sales Invoices.",
+   "fieldname": "allow_auto_invoice_submission",
+   "fieldtype": "Check",
+   "label": "Allow Automatic Invoice Submission"
+  },
+  {
+   "fieldname": "notifications_tab",
+   "fieldtype": "Tab Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "notification_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Reminder Channels & Safety"
+  },
+  {
+   "default": "Email and System Notification",
+   "fieldname": "notification_channels",
+   "fieldtype": "Select",
+   "label": "Notification Channels",
+   "options": "Email\nSystem Notification\nEmail and System Notification\nEmail and WhatsApp"
+  },
+  {
+   "default": "0",
+   "description": "Safety control: keep disabled on staging or test sites unless explicitly testing notifications.",
+   "fieldname": "enable_staging_notifications",
+   "fieldtype": "Check",
+   "label": "Allow Notifications on Non-Production Sites"
+  },
+  {
+   "fieldname": "cb_notif_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_notification_recipients",
+   "fieldtype": "Small Text",
+   "label": "Default Notification Recipients (Comma-separated Emails)"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Real Estate Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Real Estate Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Property Manager"
+  },
+  {
+   "read": 1,
+   "role": "Real Estate Accountant"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,529 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "overview_tab",
+  "general_section",
+  "naming_series",
+  "company",
+  "tenant",
+  "tenant_name",
+  "cb_gen_1",
+  "property",
+  "property_unit",
+  "lease_type",
+  "lease_status",
+  "cb_gen_2",
+  "lease_start_date",
+  "lease_end_date",
+  "actual_occupation_date",
+  "billing_start_date",
+  "property_manager",
+  "multi_unit_section",
+  "lease_units",
+  "financial_tab",
+  "financial_terms_section",
+  "currency",
+  "rental_amount",
+  "billing_frequency",
+  "billing_mode",
+  "cb_fin_1",
+  "rental_due_day",
+  "payment_terms",
+  "security_deposit_required",
+  "grace_period_days",
+  "cb_fin_2",
+  "rental_proration_method",
+  "notice_period_days",
+  "rent_free_start",
+  "rent_free_end",
+  "late_fee_policy",
+  "charges_section",
+  "lease_charges",
+  "escalation_tab",
+  "escalation_header_section",
+  "rent_escalation_method",
+  "rent_escalation_percentage",
+  "cb_esc_1",
+  "rent_escalation_amount",
+  "escalation_frequency",
+  "first_escalation_date",
+  "escalation_table_section",
+  "escalation_schedule",
+  "billing_tab",
+  "billing_schedule_section",
+  "billing_schedule",
+  "lifecycle_tab",
+  "lifecycle_section",
+  "renewed_from_lease",
+  "notice_date",
+  "cb_life_1",
+  "termination_date",
+  "termination_reason",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Lease Details"
+  },
+  {
+   "default": "LEASE-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "LEASE-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tenant (Customer)",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "tenant.customer_name",
+   "fieldname": "tenant_name",
+   "fieldtype": "Data",
+   "label": "Tenant Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_gen_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Property",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Primary Property Unit",
+   "options": "Property Unit",
+   "reqd": 1
+  },
+  {
+   "default": "Fixed Term",
+   "fieldname": "lease_type",
+   "fieldtype": "Select",
+   "label": "Lease Type",
+   "options": "Fixed Term\nPeriodic\nCommercial\nResidential\nShort Term\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "lease_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lease Status",
+   "options": "Draft\nApproved\nScheduled\nActive\nExpiring\nRenewed\nTerminated\nExpired\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_gen_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lease_start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Lease Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lease_end_date",
+   "fieldtype": "Date",
+   "label": "Lease End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "actual_occupation_date",
+   "fieldtype": "Date",
+   "label": "Actual Occupation Date"
+  },
+  {
+   "fieldname": "billing_start_date",
+   "fieldtype": "Date",
+   "label": "Billing Start Date"
+  },
+  {
+   "fieldname": "property_manager",
+   "fieldtype": "Link",
+   "label": "Property Manager",
+   "options": "User"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "multi_unit_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Units (Multi-Unit Lease)"
+  },
+  {
+   "fieldname": "lease_units",
+   "fieldtype": "Table",
+   "label": "Lease Units",
+   "options": "Lease Unit"
+  },
+  {
+   "fieldname": "financial_tab",
+   "fieldtype": "Tab Break",
+   "label": "Financial Terms"
+  },
+  {
+   "fieldname": "financial_terms_section",
+   "fieldtype": "Section Break",
+   "label": "Rent & Billing Terms"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rental_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rental Amount",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "billing_frequency",
+   "fieldtype": "Select",
+   "label": "Billing Frequency",
+   "options": "Weekly\nMonthly\nQuarterly\nHalf-Yearly\nAnnually",
+   "reqd": 1
+  },
+  {
+   "default": "In Advance",
+   "fieldname": "billing_mode",
+   "fieldtype": "Select",
+   "label": "Billing Mode",
+   "options": "In Advance\nIn Arrears"
+  },
+  {
+   "fieldname": "cb_fin_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "rental_due_day",
+   "fieldtype": "Int",
+   "label": "Rental Due Day"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Link",
+   "label": "Payment Terms",
+   "options": "Payment Terms Template"
+  },
+  {
+   "default": "0",
+   "fieldname": "security_deposit_required",
+   "fieldtype": "Currency",
+   "label": "Security Deposit Required",
+   "options": "currency"
+  },
+  {
+   "default": "5",
+   "fieldname": "grace_period_days",
+   "fieldtype": "Int",
+   "label": "Grace Period (Days)"
+  },
+  {
+   "fieldname": "cb_fin_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Actual Days in Month",
+   "fieldname": "rental_proration_method",
+   "fieldtype": "Select",
+   "label": "Rental Proration Method",
+   "options": "Actual Days in Month\n30-Day Month\nNo Proration"
+  },
+  {
+   "default": "30",
+   "fieldname": "notice_period_days",
+   "fieldtype": "Int",
+   "label": "Notice Period (Days)"
+  },
+  {
+   "fieldname": "rent_free_start",
+   "fieldtype": "Date",
+   "label": "Rent-Free Start"
+  },
+  {
+   "fieldname": "rent_free_end",
+   "fieldtype": "Date",
+   "label": "Rent-Free End"
+  },
+  {
+   "fieldname": "late_fee_policy",
+   "fieldtype": "Small Text",
+   "label": "Late Fee Policy"
+  },
+  {
+   "fieldname": "charges_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Recurring & One-Off Charges"
+  },
+  {
+   "fieldname": "lease_charges",
+   "fieldtype": "Table",
+   "label": "Lease Charges",
+   "options": "Lease Charge"
+  },
+  {
+   "fieldname": "escalation_tab",
+   "fieldtype": "Tab Break",
+   "label": "Escalations"
+  },
+  {
+   "fieldname": "escalation_header_section",
+   "fieldtype": "Section Break",
+   "label": "Automatic Escalation Policy"
+  },
+  {
+   "default": "None",
+   "fieldname": "rent_escalation_method",
+   "fieldtype": "Select",
+   "label": "Rent Escalation Method",
+   "options": "None\nFixed Percentage\nFixed Amount\nManual"
+  },
+  {
+   "depends_on": "eval:doc.rent_escalation_method=='Fixed Percentage'",
+   "fieldname": "rent_escalation_percentage",
+   "fieldtype": "Percent",
+   "label": "Escalation Percentage"
+  },
+  {
+   "fieldname": "cb_esc_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.rent_escalation_method=='Fixed Amount'",
+   "fieldname": "rent_escalation_amount",
+   "fieldtype": "Currency",
+   "label": "Escalation Fixed Amount",
+   "options": "currency"
+  },
+  {
+   "default": "Annually",
+   "depends_on": "eval:doc.rent_escalation_method!='None'",
+   "fieldname": "escalation_frequency",
+   "fieldtype": "Select",
+   "label": "Escalation Frequency",
+   "options": "Monthly\nQuarterly\nHalf-Yearly\nAnnually"
+  },
+  {
+   "depends_on": "eval:doc.rent_escalation_method!='None'",
+   "fieldname": "first_escalation_date",
+   "fieldtype": "Date",
+   "label": "First Escalation Date"
+  },
+  {
+   "fieldname": "escalation_table_section",
+   "fieldtype": "Section Break",
+   "label": "Custom Escalation Schedule"
+  },
+  {
+   "fieldname": "escalation_schedule",
+   "fieldtype": "Table",
+   "label": "Escalation Schedule",
+   "options": "Lease Escalation Rule"
+  },
+  {
+   "fieldname": "billing_tab",
+   "fieldtype": "Tab Break",
+   "label": "Billing Schedule"
+  },
+  {
+   "fieldname": "billing_schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Expected Billing Periods"
+  },
+  {
+   "fieldname": "billing_schedule",
+   "fieldtype": "Table",
+   "label": "Billing Schedule",
+   "options": "Lease Billing Schedule"
+  },
+  {
+   "fieldname": "lifecycle_tab",
+   "fieldtype": "Tab Break",
+   "label": "Lifecycle & Termination"
+  },
+  {
+   "fieldname": "lifecycle_section",
+   "fieldtype": "Section Break",
+   "label": "Renewal & Termination Details"
+  },
+  {
+   "fieldname": "renewed_from_lease",
+   "fieldtype": "Link",
+   "label": "Renewed From Lease",
+   "options": "Lease Agreement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notice_date",
+   "fieldtype": "Date",
+   "label": "Notice Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_life_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "termination_date",
+   "fieldtype": "Date",
+   "label": "Termination Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "termination_reason",
+   "fieldtype": "Small Text",
+   "label": "Termination Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Lease Agreement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Security Deposit",
+   "link_fieldname": "lease_agreement"
+  },
+  {
+   "link_doctype": "Property Inspection",
+   "link_fieldname": "lease_agreement"
+  },
+  {
+   "link_doctype": "Property Maintenance",
+   "link_fieldname": "lease_agreement"
+  }
+ ],
+ "modified": "2026-12-23 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Lease Agreement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Leasing Officer",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Accountant"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Rental Cashier"
+  },
+  {
+   "read": 1,
+   "role": "Tenant Portal User"
+  }
+ ],
+ "search_fields": "tenant_name,property,property_unit",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "tenant_name"
+}
