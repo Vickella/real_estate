@@ -1,5 +1,5 @@
 // Copyright (c) 2026, VerityCore Consultancy (Private) Limited
-// Dynamically hide disabled feature cards/charts/shortcuts and render
+// Dynamically hide disabled feature cards/shortcuts/number cards and render
 // actionable operational alerts on the VerityProperty workspace.
 
 (function () {
@@ -24,11 +24,6 @@
 		"Available Stands": "property_sales",
 		"Outstanding Buyer Instalments": "property_sales",
 		"Unsettled Landlord Funds": "landlord_management",
-	};
-
-	const CHART_FEATURE_MAP = {
-		"Rental Billing vs Collections": "rental_collections",
-		"Rental Income Trend": "lease_management",
 	};
 
 	function toggle_blocks(container, selector, map, flags) {
@@ -88,7 +83,6 @@
 				toggle_blocks(container, ".widget.links-widget-box", CARD_FEATURE_MAP, flags);
 				toggle_blocks(container, ".widget.shortcut-widget-box", SHORTCUT_FEATURE_MAP, flags);
 				toggle_blocks(container, ".widget.number-widget-box", NUMBER_CARD_FEATURE_MAP, flags);
-				toggle_blocks(container, ".widget.dashboard-widget-box", CHART_FEATURE_MAP, flags);
 				render_operational_alerts(container, default_company);
 			},
 		});

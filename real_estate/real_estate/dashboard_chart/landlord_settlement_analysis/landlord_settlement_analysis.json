@@ -1,0 +1,15 @@
+{
+ "chart_name": "Landlord Settlement Analysis",
+ "chart_type": "Custom",
+ "creation": "2026-12-24 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Real Estate",
+ "name": "Landlord Settlement Analysis",
+ "source": "Landlord Settlement Analysis",
+ "timeseries": 0,
+ "type": "Bar"
+}

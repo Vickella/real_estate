@@ -1,0 +1,15 @@
+{
+ "chart_name": "Property Sales Performance",
+ "chart_type": "Custom",
+ "creation": "2026-12-24 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Real Estate",
+ "name": "Property Sales Performance",
+ "source": "Property Sales Performance",
+ "timeseries": 0,
+ "type": "Bar"
+}

@@ -1,0 +1,37 @@
+{
+ "cards": [
+  {"card": "Total Properties"},
+  {"card": "Occupied Units"},
+  {"card": "Vacant Units"},
+  {"card": "Occupancy Rate"},
+  {"card": "Rent Billed"},
+  {"card": "Rent Collected"},
+  {"card": "Outstanding Rent"},
+  {"card": "Available Stands"},
+  {"card": "Outstanding Buyer Instalments"},
+  {"card": "Unsettled Landlord Funds"}
+ ],
+ "charts": [
+  {"chart": "Rental Billing vs Collections", "width": "Half"},
+  {"chart": "Portfolio Occupancy", "width": "Half"},
+  {"chart": "Rental Income Trend", "width": "Half"},
+  {"chart": "Property Profitability", "width": "Half"},
+  {"chart": "Rental Arrears Ageing", "width": "Half"},
+  {"chart": "Property Sales Performance", "width": "Half"},
+  {"chart": "Buyer Instalment Performance", "width": "Half"},
+  {"chart": "Development Budget vs Actual", "width": "Half"},
+  {"chart": "Landlord Settlement Analysis", "width": "Full"}
+ ],
+ "creation": "2026-12-24 10:00:00.000000",
+ "dashboard_name": "VerityProperty",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "modified": "2026-12-24 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "VerityProperty",
+ "owner": "Administrator"
+}

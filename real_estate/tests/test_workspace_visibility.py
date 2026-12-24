@@ -45,22 +45,57 @@ class TestWorkspaceVisibility(FrappeTestCase):
 		# Re-apply for subsequent UI/UAT state
 		apply_recommended_configuration(force_users=0)
 		self.assertEqual(frappe.db.get_value("Workspace", "VerityProperty", "icon"), "organization")
+		ws = frappe.get_doc("Workspace", "VerityProperty")
+		self.assertEqual(len(ws.charts), 0)
+		self.assertTrue(frappe.db.exists("Dashboard", "VerityProperty"))
+		dash = frappe.get_doc("Dashboard", "VerityProperty")
+		self.assertEqual(len(dash.charts), 9)
 
 	def test_dashboard_cards_charts_and_alerts(self):
+		from frappe.desk.doctype.dashboard_chart_source.dashboard_chart_source import get_config
 		from real_estate.api.dashboard import (
 			get_billing_vs_collections_chart,
+			get_buyer_instalment_performance_chart,
+			get_development_budget_vs_actual_chart,
+			get_landlord_settlement_analysis_chart,
 			get_occupancy_chart,
 			get_occupancy_rate,
 			get_operational_alerts,
 			get_property_profitability_chart,
+			get_property_sales_performance_chart,
+			get_rental_arrears_ageing_chart,
 			get_rental_income_trend_chart,
 			get_total_properties,
 		)
 
+		for source_name in (
+			"Rental Billing vs Collections",
+			"Portfolio Occupancy",
+			"Rental Income Trend",
+			"Property Profitability",
+			"Rental Arrears Ageing",
+			"Property Sales Performance",
+			"Buyer Instalment Performance",
+			"Development Budget vs Actual",
+			"Landlord Settlement Analysis",
+		):
+			cfg = get_config(source_name)
+			self.assertIn(source_name, cfg)
+
 		self.assertIn("value", get_total_properties())
 		self.assertIn("value", get_occupancy_rate())
-		self.assertIn("datasets", get_billing_vs_collections_chart())
-		self.assertIn("datasets", get_occupancy_chart())
-		self.assertIn("datasets", get_rental_income_trend_chart())
-		self.assertIn("datasets", get_property_profitability_chart())
+		for fn in (
+			get_billing_vs_collections_chart,
+			get_occupancy_chart,
+			get_rental_income_trend_chart,
+			get_property_profitability_chart,
+			get_rental_arrears_ageing_chart,
+			get_property_sales_performance_chart,
+			get_buyer_instalment_performance_chart,
+			get_development_budget_vs_actual_chart,
+			get_landlord_settlement_analysis_chart,
+		):
+			res = fn()
+			self.assertIn("labels", res)
+			self.assertIn("datasets", res)
 		self.assertIsInstance(get_operational_alerts(), list)

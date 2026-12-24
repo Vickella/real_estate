@@ -92,9 +92,10 @@ def ensure_module_profile(hidden_modules: list[str]) -> str:
 
 @frappe.whitelist()
 def refresh_verityproperty_workspace() -> str:
-	"""Reload and prominently position the VerityProperty public workspace."""
+	"""Reload and prominently position the VerityProperty public workspace and native Dashboard."""
 	frappe.only_for(("System Manager", "Real Estate Manager"))
 	frappe.reload_doc("real_estate", "workspace", "verityproperty", force=True)
+	frappe.reload_doc("real_estate", "dashboard", "verityproperty", force=True)
 	if frappe.db.exists("Workspace", "VerityProperty"):
 		frappe.db.set_value(
 			"Workspace",

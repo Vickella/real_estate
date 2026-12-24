@@ -2,15 +2,32 @@
 
 from __future__ import annotations
 
+import json
+
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_months, flt, get_first_day, get_last_day, getdate, nowdate
+from frappe.utils import add_days, add_months, date_diff, flt, get_first_day, get_last_day, getdate, nowdate
 
 from real_estate.permissions import get_allowed_companies_for_user
+from real_estate.services.development import get_project_cost_summary
 from real_estate.services.settings import get_company_settings, is_feature_enabled
 
 
-def _resolve_company_and_currency(company: str | None = None) -> tuple[str | None, str | None]:
+def _parse_filters(filters) -> dict:
+	if not filters:
+		return {}
+	if isinstance(filters, str):
+		try:
+			return json.loads(filters) or {}
+		except Exception:
+			return {}
+	return dict(filters)
+
+
+def _resolve_company_and_currency(company: str | None = None, filters=None) -> tuple[str | None, str | None]:
+	parsed = _parse_filters(filters)
+	if not company and parsed.get("company"):
+		company = parsed.get("company")
 	allowed = get_allowed_companies_for_user()
 	if not company:
 		company = frappe.defaults.get_user_default("Company")
@@ -183,7 +200,7 @@ def get_unsettled_landlord_funds(filters=None) -> dict:
 
 @frappe.whitelist()
 def get_billing_vs_collections_chart(filters=None) -> dict:
-	company, currency = _resolve_company_and_currency()
+	company, currency = _resolve_company_and_currency(filters=filters)
 	today = getdate(nowdate())
 	labels = []
 	billed_vals = []
@@ -218,7 +235,7 @@ def get_billing_vs_collections_chart(filters=None) -> dict:
 
 @frappe.whitelist()
 def get_occupancy_chart(filters=None) -> dict:
-	company, _currency = _resolve_company_and_currency()
+	company, _currency = _resolve_company_and_currency(filters=filters)
 	cond = {"company": company, "unit_status": ["!=", "Inactive"]} if company else {"unit_status": ["!=", "Inactive"]}
 	rows = frappe.get_all(
 		"Property Unit",
@@ -236,7 +253,7 @@ def get_occupancy_chart(filters=None) -> dict:
 
 @frappe.whitelist()
 def get_rental_income_trend_chart(filters=None) -> dict:
-	company, currency = _resolve_company_and_currency()
+	company, currency = _resolve_company_and_currency(filters=filters)
 	comp_settings = get_company_settings(company, required=False) if company else None
 	inc_acc = comp_settings.rental_income_account if comp_settings else None
 	today = getdate(nowdate())
@@ -268,7 +285,7 @@ def get_rental_income_trend_chart(filters=None) -> dict:
 
 @frappe.whitelist()
 def get_property_profitability_chart(filters=None) -> dict:
-	company, currency = _resolve_company_and_currency()
+	company, currency = _resolve_company_and_currency(filters=filters)
 	rows = frappe.db.sql(
 		"""
 		SELECT
@@ -394,3 +411,160 @@ def get_operational_alerts(company: str | None = None) -> list[dict]:
 		})
 
 	return alerts
+
+
+@frappe.whitelist()
+def get_rental_arrears_ageing_chart(filters=None) -> dict:
+	company, currency = _resolve_company_and_currency(filters=filters)
+	today = getdate(nowdate())
+	buckets = {"Current": 0.0, "1-30 Days": 0.0, "31-60 Days": 0.0, "61-90 Days": 0.0, "90+ Days": 0.0}
+	if company and is_feature_enabled("rental_collections", company=company):
+		rows = frappe.db.sql(
+			"""
+			SELECT si.due_date, si.outstanding_amount
+			FROM `tabSales Invoice` si
+			INNER JOIN `tabCustomer` c ON c.name = si.customer AND c.is_tenant = 1
+			WHERE si.company = %s AND si.currency = %s AND si.docstatus = 1 AND si.outstanding_amount > 0
+			""",
+			(company, currency),
+			as_dict=True,
+		)
+		for r in rows:
+			days = date_diff(today, getdate(r.due_date))
+			amt = flt(r.outstanding_amount, 2)
+			if days <= 0:
+				buckets["Current"] += amt
+			elif days <= 30:
+				buckets["1-30 Days"] += amt
+			elif days <= 60:
+				buckets["31-60 Days"] += amt
+			elif days <= 90:
+				buckets["61-90 Days"] += amt
+			else:
+				buckets["90+ Days"] += amt
+	return {
+		"labels": list(buckets.keys()),
+		"datasets": [{"name": _("Arrears ({0})").format(currency), "values": [flt(v, 2) for v in buckets.values()]}],
+	}
+
+
+@frappe.whitelist()
+def get_property_sales_performance_chart(filters=None) -> dict:
+	company, currency = _resolve_company_and_currency(filters=filters)
+	if not company or not (
+		is_feature_enabled("property_sales", company=company) or is_feature_enabled("stand_sales", company=company)
+	):
+		return {"labels": [_("Disabled / No Data")], "datasets": [{"name": _("Sales"), "values": [0]}]}
+	rows = frappe.db.sql(
+		"""
+		SELECT
+			p.property_name AS label,
+			COALESCE(SUM(psa.agreed_selling_price - COALESCE(psa.discount_amount, 0)), 0) AS agreed,
+			COALESCE(SUM(psa.total_amount_paid), 0) AS paid
+		FROM `tabProperty Sale Agreement` psa
+		LEFT JOIN `tabProperty` p ON p.name = psa.property
+		WHERE psa.company = %s AND psa.selling_currency = %s AND psa.docstatus = 1
+		GROUP BY psa.property
+		ORDER BY agreed DESC
+		LIMIT 6
+		""",
+		(company, currency),
+		as_dict=True,
+	)
+	if not rows:
+		return {"labels": [_("No Sales")], "datasets": [{"name": _("Agreed ({0})").format(currency), "values": [0]}, {"name": _("Paid ({0})").format(currency), "values": [0]}]}
+	return {
+		"labels": [r.label or _("Property") for r in rows],
+		"datasets": [
+			{"name": _("Agreed ({0})").format(currency), "values": [flt(r.agreed, 2) for r in rows]},
+			{"name": _("Paid ({0})").format(currency), "values": [flt(r.paid, 2) for r in rows]},
+		],
+	}
+
+
+@frappe.whitelist()
+def get_buyer_instalment_performance_chart(filters=None) -> dict:
+	company, currency = _resolve_company_and_currency(filters=filters)
+	if not company or not (
+		is_feature_enabled("property_sales", company=company) or is_feature_enabled("stand_sales", company=company)
+	):
+		return {"labels": [_("Paid"), _("Pending"), _("Overdue")], "datasets": [{"name": _("Instalments"), "values": [0, 0, 0]}]}
+	today = getdate(nowdate())
+	row = frappe.db.sql(
+		"""
+		SELECT
+			COALESCE(SUM(psi.amount_paid), 0) AS paid,
+			COALESCE(SUM(CASE WHEN psi.outstanding_amount > 0 AND psi.due_date >= %s THEN psi.outstanding_amount ELSE 0 END), 0) AS pending,
+			COALESCE(SUM(CASE WHEN psi.outstanding_amount > 0 AND psi.due_date < %s THEN psi.outstanding_amount ELSE 0 END), 0) AS overdue
+		FROM `tabProperty Sale Instalment` psi
+		INNER JOIN `tabProperty Sale Agreement` psa ON psa.name = psi.parent
+		WHERE psa.company = %s AND psa.selling_currency = %s AND psa.docstatus = 1
+		""",
+		(today, today, company, currency),
+		as_dict=True,
+	)[0]
+	return {
+		"labels": [_("Paid"), _("Pending"), _("Overdue")],
+		"datasets": [{"name": _("Instalments ({0})").format(currency), "values": [flt(row.paid, 2), flt(row.pending, 2), flt(row.overdue, 2)]}],
+	}
+
+
+@frappe.whitelist()
+def get_development_budget_vs_actual_chart(filters=None) -> dict:
+	company, currency = _resolve_company_and_currency(filters=filters)
+	if not company or not is_feature_enabled("property_development", company=company):
+		return {"labels": [_("No Projects")], "datasets": [{"name": _("Budget"), "values": [0]}, {"name": _("WIP"), "values": [0]}]}
+	projects = frappe.get_all(
+		"Project",
+		filters={"company": company, "is_real_estate_project": 1},
+		fields=["name", "project_name"],
+		limit=6,
+	)
+	if not projects:
+		return {"labels": [_("No Projects")], "datasets": [{"name": _("Budget ({0})").format(currency), "values": [0]}, {"name": _("WIP ({0})").format(currency), "values": [0]}]}
+	labels, budgets, wips = [], [], []
+	for p in projects:
+		s = get_project_cost_summary(p.name, company)
+		labels.append(p.project_name or p.name)
+		budgets.append(s["budgeted_cost"])
+		wips.append(s["total_wip_debits"])
+	return {
+		"labels": labels,
+		"datasets": [
+			{"name": _("Budget ({0})").format(currency), "values": budgets},
+			{"name": _("Actual WIP ({0})").format(currency), "values": wips},
+		],
+	}
+
+
+@frappe.whitelist()
+def get_landlord_settlement_analysis_chart(filters=None) -> dict:
+	company, currency = _resolve_company_and_currency(filters=filters)
+	if not company or not is_feature_enabled("landlord_management", company=company):
+		return {"labels": [_("No Settlements")], "datasets": [{"name": _("Collections"), "values": [0]}, {"name": _("Paid"), "values": [0]}]}
+	rows = frappe.db.sql(
+		"""
+		SELECT
+			landlord AS label,
+			COALESCE(SUM(rental_collections), 0) AS collections,
+			COALESCE(SUM(management_fees), 0) AS fees,
+			COALESCE(SUM(amount_paid), 0) AS paid
+		FROM `tabLandlord Settlement`
+		WHERE company = %s AND currency = %s AND docstatus = 1
+		GROUP BY landlord
+		ORDER BY collections DESC
+		LIMIT 6
+		""",
+		(company, currency),
+		as_dict=True,
+	)
+	if not rows:
+		return {"labels": [_("No Settlements")], "datasets": [{"name": _("Collections ({0})").format(currency), "values": [0]}, {"name": _("Paid ({0})").format(currency), "values": [0]}]}
+	return {
+		"labels": [r.label for r in rows],
+		"datasets": [
+			{"name": _("Collections ({0})").format(currency), "values": [flt(r.collections, 2) for r in rows]},
+			{"name": _("Fees ({0})").format(currency), "values": [flt(r.fees, 2) for r in rows]},
+			{"name": _("Paid ({0})").format(currency), "values": [flt(r.paid, 2) for r in rows]},
+		],
+	}

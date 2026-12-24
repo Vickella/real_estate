@@ -1,0 +1,15 @@
+{
+ "chart_name": "Buyer Instalment Performance",
+ "chart_type": "Custom",
+ "creation": "2026-12-24 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Real Estate",
+ "name": "Buyer Instalment Performance",
+ "source": "Buyer Instalment Performance",
+ "timeseries": 0,
+ "type": "Donut"
+}
