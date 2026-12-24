@@ -99,7 +99,7 @@ def refresh_verityproperty_workspace() -> str:
 		frappe.db.set_value(
 			"Workspace",
 			"VerityProperty",
-			{"public": 1, "is_hidden": 0, "icon": "building", "sequence_id": 1.0},
+			{"public": 1, "is_hidden": 0, "icon": "organization", "sequence_id": 1.0},
 			update_modified=False,
 		)
 	frappe.clear_cache()

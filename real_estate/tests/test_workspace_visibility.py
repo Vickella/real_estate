@@ -44,3 +44,23 @@ class TestWorkspaceVisibility(FrappeTestCase):
 
 		# Re-apply for subsequent UI/UAT state
 		apply_recommended_configuration(force_users=0)
+		self.assertEqual(frappe.db.get_value("Workspace", "VerityProperty", "icon"), "organization")
+
+	def test_dashboard_cards_charts_and_alerts(self):
+		from real_estate.api.dashboard import (
+			get_billing_vs_collections_chart,
+			get_occupancy_chart,
+			get_occupancy_rate,
+			get_operational_alerts,
+			get_property_profitability_chart,
+			get_rental_income_trend_chart,
+			get_total_properties,
+		)
+
+		self.assertIn("value", get_total_properties())
+		self.assertIn("value", get_occupancy_rate())
+		self.assertIn("datasets", get_billing_vs_collections_chart())
+		self.assertIn("datasets", get_occupancy_chart())
+		self.assertIn("datasets", get_rental_income_trend_chart())
+		self.assertIn("datasets", get_property_profitability_chart())
+		self.assertIsInstance(get_operational_alerts(), list)

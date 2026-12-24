@@ -1,0 +1,14 @@
+{
+ "creation": "2026-12-23 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Outstanding Buyer Instalments",
+ "method": "real_estate.api.dashboard.get_outstanding_buyer_instalments",
+ "module": "Real Estate",
+ "name": "Outstanding Buyer Instalments",
+ "show_percentage_stats": 0,
+ "type": "Custom"
+}

@@ -1,0 +1,15 @@
+{
+ "chart_name": "Portfolio Occupancy",
+ "chart_type": "Custom",
+ "creation": "2026-12-23 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Real Estate",
+ "name": "Portfolio Occupancy",
+ "source": "Portfolio Occupancy",
+ "timeseries": 0,
+ "type": "Donut"
+}

@@ -2,6 +2,11 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("Landlord Settlement", {
+	setup(frm) {
+		frm.set_query("management_agreement", () => ({
+			filters: { company: frm.doc.company, docstatus: 1 },
+		}));
+	},
 	refresh(frm) {
 		if (frm.is_new()) return;
 		if (frm.doc.docstatus === 0) {

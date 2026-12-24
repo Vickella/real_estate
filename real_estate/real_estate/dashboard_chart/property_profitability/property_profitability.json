@@ -1,0 +1,15 @@
+{
+ "chart_name": "Property Profitability",
+ "chart_type": "Custom",
+ "creation": "2026-12-23 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Real Estate",
+ "name": "Property Profitability",
+ "source": "Property Profitability",
+ "timeseries": 0,
+ "type": "Bar"
+}
